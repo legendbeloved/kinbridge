@@ -1,0 +1,57 @@
+import type { Language } from "@/lib/preferences";
+
+const copy = {
+  today: { en: "Today", hi: "आज", kn: "ಇಂದು" },
+  attendance: { en: "Attendance", hi: "हाजिरी", kn: "ಹಾಜರಾತಿ" },
+  timetable: { en: "Timetable", hi: "समय सारणी", kn: "ವೇಳಾಪಟ್ಟಿ" },
+  homework: { en: "Homework", hi: "गृहकार्य", kn: "ಮನೆಕೆಲಸ" },
+  exams: { en: "Exams", hi: "परीक्षा", kn: "ಪರೀಕ್ಷೆಗಳು" },
+  promotion: { en: "Promotion", hi: "प्रोन्नति", kn: "ಬಡ್ತಿ" },
+  students: { en: "Students", hi: "छात्र", kn: "ವಿದ್ಯಾರ್ಥಿಗಳು" },
+  alumni: { en: "Alumni", hi: "पूर्व छात्र", kn: "ಹಳೆ ವಿದ್ಯಾರ್ಥಿಗಳು" },
+  teachers: { en: "Teachers", hi: "शिक्षक", kn: "ಶಿಕ್ಷಕರು" },
+  staff: { en: "Staff", hi: "कर्मचारी", kn: "ಸಿಬ್ಬಂದಿ" },
+  classes: { en: "Classes", hi: "कक्षाएँ", kn: "ತರಗತಿಗಳು" },
+  fees: { en: "Fees", hi: "शुल्क", kn: "ಶುಲ್ಕ" },
+  accounts: { en: "Accounts", hi: "लेखा", kn: "ಖಾತೆಗಳು" },
+  payroll: { en: "Payroll", hi: "वेतन", kn: "ವೇತನ" },
+  transport: { en: "Transport", hi: "परिवहन", kn: "ಸಾರಿಗೆ" },
+  hostel: { en: "Hostel", hi: "छात्रावास", kn: "ವಸತಿ" },
+  library: { en: "Library", hi: "पुस्तकालय", kn: "ಗ್ರಂಥಾಲಯ" },
+  inventory: { en: "Inventory", hi: "भंडार", kn: "ದಾಸ್ತಾನು" },
+  notices: { en: "Notices", hi: "सूचनाएँ", kn: "ಸೂಚನೆಗಳು" },
+  broadcast: { en: "Emergency", hi: "आपात सूचना", kn: "ತುರ್ತು" },
+  documents: { en: "Documents", hi: "दस्तावेज़", kn: "ದಾಖಲೆಗಳು" },
+  settings: { en: "Settings", hi: "सेटिंग्स", kn: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು" },
+  calendar: { en: "Calendar", hi: "कैलेंडर", kn: "ಕ್ಯಾಲೆಂಡರ್" },
+  materials: { en: "Materials", hi: "अध्ययन सामग्री", kn: "ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ" },
+  online: { en: "Online classes", hi: "ऑनलाइन कक्षा", kn: "ಆನ್‌ಲೈನ್ ತರಗತಿ" },
+  progress: { en: "Progress", hi: "प्रगति", kn: "ಪ್ರಗತಿ" },
+  behavior: { en: "Behavior", hi: "व्यवहार", kn: "ವರ್ತನೆ" },
+  meetings: { en: "Meetings", hi: "मीटिंग", kn: "ಸಭೆಗಳು" },
+  messages: { en: "Messages", hi: "संदेश", kn: "ಸಂದೇಶಗಳು" },
+  results: { en: "Results", hi: "परिणाम", kn: "ಫಲಿತಾಂಶ" },
+  tests: { en: "Tests", hi: "परीक्षा", kn: "ಪರೀಕ್ಷೆ" },
+  profile: { en: "Profile", hi: "प्रोफ़ाइल", kn: "ಪ್ರೊಫೈಲ್" },
+  inbox: { en: "Inbox", hi: "इनबॉक्स", kn: "ಇನ್‌ಬಾಕ್ಸ್" },
+  ask: { en: "Ask Kinbridge", hi: "किनब्रिज से पूछें", kn: "ಕಿನ್‌ಬ್ರಿಜ್ ಅನ್ನು ಕೇಳಿ" },
+  admissions: { en: "Admissions", hi: "प्रवेश", kn: "ಪ್ರವೇಶ" },
+  logout: { en: "Log out", hi: "लॉग आउट", kn: "ಹೊರಹೋಗಿ" },
+  more: { en: "More", hi: "और", kn: "ಇನ್ನಷ್ಟು" },
+  schoolDay: { en: "School day", hi: "स्कूल का दिन", kn: "ಶಾಲಾ ದಿನ" },
+  people: { en: "People", hi: "लोग", kn: "ಜನರು" },
+  money: { en: "Money", hi: "पैसा", kn: "ಹಣ" },
+  campus: { en: "Campus", hi: "परिसर", kn: "ಆವರಣ" },
+  communicate: { en: "Messages", hi: "संदेश", kn: "ಸಂದೇಶ" },
+  classroom: { en: "Classroom", hi: "कक्षा", kn: "ತರಗತಿ" },
+  families: { en: "Families", hi: "परिवार", kn: "ಕುಟುಂಬಗಳು" },
+  learning: { en: "Learning", hi: "पढ़ाई", kn: "ಕಲಿಕೆ" },
+  largeText: { en: "Larger text", hi: "बड़ा पाठ", kn: "ದೊಡ್ಡ ಅಕ್ಷರ" },
+  language: { en: "English", hi: "हिन्दी", kn: "ಕನ್ನಡ" },
+} as const;
+
+export type CopyKey = keyof typeof copy;
+
+export function t(language: Language, key: CopyKey): string {
+  return copy[key][language];
+}

@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "name": "Kinbridge",
+    "tagline": "Kin, kept in the loop.",
+    "taglineAlt": "The bridge between school and home.",
+    "mission": "Make school records trustworthy enough to share, and school communication fast enough to matter.",
+    "vision": "A school day that reaches home the moment it happens - verified, not just sent.",
+    "parentBrand": "Legendbeloved",
+    "primaryDesignStyle": "glassLiquid",
+    "alternativeStyles": ["glassmorphism", "neumorphism", "claymorphism", "brutalism", "minimalism", "auroraUI"],
+    "auroraUIUsage": "hero and achievement contexts only (e.g. admission approved, certificate generated, milestone results)"
+  },
+  "color": {
+    "light": {
+      "background": { "base": "#EEF2F6", "raised": "#F7F9FB", "glassPanel": "rgba(238,242,246,0.68)" },
+      "text": { "primary": "#16202C", "secondary": "#48586A", "onAccent": "#16202C" },
+      "border": "rgba(22,32,44,0.10)",
+      "structural": "#2A6F73",
+      "accent": "#E9A23B",
+      "success": "#6B8F71",
+      "warning": "#E9A23B",
+      "destructive": "#C4573E",
+      "shadow": "0 8px 32px rgba(22,32,44,0.12)",
+      "glow": "0 0 24px rgba(233,162,59,0.35)"
+    },
+    "dark": {
+      "background": { "base": "#16202C", "raised": "#1E2A38", "glassPanel": "rgba(30,42,56,0.55)" },
+      "text": { "primary": "#EEF2F6", "secondary": "#AEBBC9", "onAccent": "#16202C" },
+      "border": "rgba(238,242,246,0.12)",
+      "structural": "#3E9195",
+      "accent": "#E9A23B",
+      "success": "#82AC88",
+      "warning": "#E9A23B",
+      "destructive": "#DB7761",
+      "shadow": "0 8px 32px rgba(0,0,0,0.45)",
+      "glow": "0 0 28px rgba(233,162,59,0.45)"
+    },
+    "blurRadius": { "light": "18px", "dark": "24px" }
+  },
+  "typography": {
+    "families": {
+      "display": { "name": "Space Grotesk", "source": "Google Fonts", "fallback": "system-ui, sans-serif" },
+      "body": { "name": "General Sans", "source": "Fontshare (licensed, free for commercial use)", "fallback": "-apple-system, 'Segoe UI', sans-serif" },
+      "mono": { "name": "IBM Plex Mono", "source": "Google Fonts", "fallback": "'SF Mono', Consolas, monospace" }
+    },
+    "scale": { "xs": 12, "sm": 14, "base": 16, "md": 18, "lg": 20, "xl": 24, "2xl": 30, "3xl": 36, "4xl": 48, "5xl": 60 },
+    "weights": { "thin": 300, "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
+    "context": {
+      "displayLarge": { "size": "4xl-5xl", "lineHeight": 1.05, "letterSpacing": "-0.02em", "weight": "semibold", "family": "display" },
+      "sectionHeading": { "size": "xl-2xl", "lineHeight": 1.15, "letterSpacing": "-0.01em", "weight": "medium", "family": "display" },
+      "body": { "size": "base-md", "lineHeight": 1.6, "letterSpacing": "0", "weight": "regular", "family": "body" },
+      "caption": { "size": "xs-sm", "lineHeight": 1.4, "letterSpacing": "0.02em", "weight": "medium", "family": "body" },
+      "code": { "size": "sm", "lineHeight": 1.5, "letterSpacing": "0", "weight": "regular", "family": "mono" }
+    }
+  },
+  "spacing": { "unit": 4, "scale": [4, 8, 12, 16, 24, 32, 48, 64, 96] },
+  "radius": { "sm": 8, "md": 14, "lg": 20, "pill": 999, "note": "Glass Liquid favors larger radii than typical SaaS defaults" },
+  "motion": {
+    "principle": "Glass has weight - panels settle, they don't snap. The Glass Seal is the one showy flourish; everything else is quiet and fast.",
+    "durations": { "micro": "120ms", "standard": "200ms", "settle": "420ms", "sealAnimation": "600ms" },
+    "easing": { "standard": "cubic-bezier(0.4,0,0.2,1)", "settle": "cubic-bezier(0.34,1.56,0.64,1)" },
+    "types": ["microInteractions", "pageTransitions", "scrollReveals", "loadingSkeletons", "modalDrawer", "toastNotifications", "hoverEffects", "formFocus", "iconAnimation", "sealSettle"]
+  },
+  "buttons": {
+    "primary": { "background": "accent", "text": "onAccent", "usage": "one per screen section, high contrast", "states": ["default", "hover", "active", "focus", "disabled", "loading"] },
+    "secondary": { "background": "transparent", "border": "structural", "text": "structural", "states": ["default", "hover", "active", "focus", "disabled"] },
+    "ghost": { "background": "glassPanel", "border": "rgba(255,255,255,0.3)", "usage": "hero sections, over imagery", "states": ["default", "hover", "active", "focus", "disabled"] },
+    "icon": { "shape": "circle", "size": 40, "requiresTooltip": true, "states": ["default", "hover", "active", "focus", "disabled"] },
+    "text": { "background": "none", "underlineOnHover": true, "usage": "tertiary/inline actions" },
+    "destructive": { "background": "destructive", "text": "#FFFFFF", "usage": "irreversible actions only", "states": ["default", "hover", "active", "focus", "disabled"] },
+    "loading": { "base": "primary or secondary", "indicator": "sealSettle animation at 60% scale, not a generic spinner" },
+    "fab": { "shape": "circle", "size": 56, "elevation": "shadow.glow", "usage": "single most important mobile action per screen" },
+    "sizes": { "sm": 32, "md": 40, "lg": 48 }
+  },
+  "forms": {
+    "components": ["text", "textarea", "select", "checkbox", "radio", "toggle", "fileUpload", "otpInput", "datePicker"],
+    "states": ["default", "focus", "filled", "error", "success", "disabled"],
+    "rules": [
+      "Every field has a visible label, never placeholder-only",
+      "Errors announce to screen readers and explain what to do next, not just what went wrong",
+      "otpInput uses discrete boxed cells per digit, auto-advances focus",
+      "Inline validation on blur, not on every keystroke"
+    ]
+  },
+  "breakpoints": { "mobile": 320, "mobileLg": 480, "tablet": 768, "laptop": 1024, "desktop": 1280, "desktopLg": 1440 },
+  "signatureElement": {
+    "name": "The Glass Seal",
+    "description": "Circular frosted-glass verification mark with Marigold inner glow. Appears whenever something becomes officially verified/final (document generated, fee cleared, admission approved). Recurs across hero mockup, success toasts, verification portal, and loading-button states.",
+    "colorSource": "accent",
+    "animation": "sealAnimation duration, settle easing"
+  }
+}

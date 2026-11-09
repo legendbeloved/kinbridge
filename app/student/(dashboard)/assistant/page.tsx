@@ -1,0 +1,93 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { GlassSeal } from "@/components/GlassSeal";
+import { Button } from "@/components/Button";
+
+const STUDENT_ID = "s1";
+
+type Message = { role: "user" | "assistant"; text: string };
+
+const SUGGESTIONS = ["What's my attendance?", "Do I have homework due?", "What are my latest results?"];
+
+export default function StudentAssistantPage() {
+  const [messages, setMessages] = useState<Message[]>([
+    { role: "assistant", text: "Hi! Ask me about your attendance, fees, homework, or results." },
+  ]);
+  const [input, setInput] = useState("");
+  const [sending, setSending] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  async function send(text: string) {
+    if (!text.trim() || sending) return;
+    setMessages((prev) => [...prev, { role: "user", text }]);
+    setInput("");
+    setSending(true);
+    try {
+      const res = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId: STUDENT_ID, message: text }),
+      });
+      const data = await res.json();
+      setMessages((prev) => [...prev, { role: "assistant", text: data.reply ?? "Sorry, I couldn't get that." }]);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div className="max-w-lg flex flex-col h-[calc(100vh-4rem)]">
+      <h1 className="font-display font-semibold text-2xl mb-4 shrink-0">Ask Kinbridge</h1>
+
+      <div className="flex-1 overflow-y-auto space-y-3 pr-1">
+        {messages.map((m, i) => (
+          <div key={i} className={`flex gap-3 ${m.role === "user" ? "justify-end" : ""}`}>
+            {m.role === "assistant" && <GlassSeal size={28} glowing={false} />}
+            <div
+              className={`glass-panel p-3 text-sm max-w-[80%] ${
+                m.role === "user" ? "bg-marigold/15" : ""
+              }`}
+            >
+              {m.text}
+            </div>
+          </div>
+        ))}
+        {sending && <p className="text-xs text-ink/40 dark:text-mist/40 pl-9">Thinking…</p>}
+        <div ref={endRef} />
+      </div>
+
+      {messages.length === 1 && (
+        <div className="flex flex-wrap gap-2 py-3 shrink-0">
+          {SUGGESTIONS.map((s) => (
+            <button
+              key={s}
+              onClick={() => send(s)}
+              className="text-xs px-3 py-1.5 rounded-full bg-ink/5 dark:bg-mist/10 hover:bg-marigold/15 hover:text-marigold transition-colors"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="flex gap-2 pt-3 shrink-0">
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && send(input)}
+          placeholder="Ask about your attendance, fees, homework…"
+          className="flex-1 h-11 px-4 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold"
+        />
+        <Button onClick={() => send(input)} loading={sending}>Send</Button>
+      </div>
+      <p className="text-xs text-ink/40 dark:text-mist/40 mt-2 shrink-0">
+        Only answers using your own data — nothing about other students or school policy.
+      </p>
+    </div>
+  );
+}
