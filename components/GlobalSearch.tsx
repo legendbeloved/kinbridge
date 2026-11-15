@@ -2,18 +2,24 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { demoStudents, demoTeachers, demoClasses, demoSchools } from "@/lib/demo-data";
+import { demoStudents, demoTeachers, demoClasses, demoSchools, demoNotices, demoDocuments } from "@/lib/demo-data";
 import { useAuth } from "@/lib/auth-context";
 import { useParentStore } from "@/lib/parent-store";
+import { useExperience } from "@/lib/experience";
+
+type ResultType = "student" | "teacher" | "class" | "page" | "school" | "action";
 
 type SearchResult = {
   id: string;
-  type: "student" | "teacher" | "class" | "page" | "school";
+  type: ResultType;
   title: string;
   subtitle: string;
   href: string;
   studentId?: string;
 };
+
+// Category types for the palette tabs
+type Category = "go" | "do" | "recent";
 
 const PUBLIC_PAGES: SearchResult[] = [
   { id: "about", type: "page", title: "About", subtitle: "School story", href: "/about" },
@@ -27,6 +33,38 @@ const PUBLIC_PAGES: SearchResult[] = [
   { id: "verify", type: "page", title: "Verify a document", subtitle: "Check a QR code", href: "/verify" },
   { id: "contact", type: "page", title: "Contact", subtitle: "Reach the school office", href: "/contact" },
 ];
+
+// The "Do" half of the palette — actions a role can start, not just pages to open.
+const ACTIONS: Record<string, SearchResult[]> = {
+  school_admin: [
+    { id: "a-attendance", type: "action", title: "Mark today's attendance", subtitle: "Do", href: "/admin/attendance" },
+    { id: "a-notice", type: "action", title: "Post a notice", subtitle: "Do", href: "/admin/notices" },
+    { id: "a-broadcast", type: "action", title: "Send an emergency broadcast", subtitle: "Do", href: "/admin/broadcast" },
+    { id: "a-doc", type: "action", title: "Generate a document", subtitle: "Do", href: "/admin/documents" },
+    { id: "a-admissions", type: "action", title: "Open the admission queue", subtitle: "Do", href: "/admin/admissions" },
+  ],
+  teacher: [
+    { id: "a-attendance", type: "action", title: "Mark attendance", subtitle: "Do", href: "/teacher/attendance" },
+    { id: "a-homework", type: "action", title: "Assign homework", subtitle: "Do", href: "/teacher/homework" },
+    { id: "a-marks", type: "action", title: "Enter exam marks", subtitle: "Do", href: "/teacher/exams" },
+    { id: "a-ptm", type: "action", title: "Open PTM slots", subtitle: "Do", href: "/teacher/ptm" },
+  ],
+  student: [
+    { id: "a-pay", type: "action", title: "Pay fees", subtitle: "Do", href: "/student/fees" },
+    { id: "a-hw", type: "action", title: "Open homework", subtitle: "Do", href: "/student/homework" },
+    { id: "a-assistant", type: "action", title: "Ask Kinbridge", subtitle: "Do", href: "/student/assistant" },
+  ],
+  parent: [
+    { id: "a-pay", type: "action", title: "Pay fees", subtitle: "Do", href: "/parent/fees" },
+    { id: "a-msg", type: "action", title: "Message a teacher", subtitle: "Do", href: "/parent/messages" },
+    { id: "a-ptm", type: "action", title: "Book a PTM slot", subtitle: "Do", href: "/parent/ptm" },
+    { id: "a-assistant", type: "action", title: "Ask Kinbridge", subtitle: "Do", href: "/parent/assistant" },
+  ],
+  super_admin: [
+    { id: "a-schools", type: "action", title: "Review schools", subtitle: "Do", href: "/super-admin/schools" },
+    { id: "a-users", type: "action", title: "Manage users", subtitle: "Do", href: "/super-admin/users" },
+  ],
+};
 
 const ROLE_PAGES: Record<string, SearchResult[]> = {
   school_admin: [
@@ -75,7 +113,11 @@ export function GlobalSearch() {
   const router = useRouter();
   const { session } = useAuth();
   const setSelectedChildId = useParentStore((state) => state.setSelectedChildId);
+  const recent = useExperience((state) => state.recent);
+  const rememberSearch = useExperience((state) => state.rememberSearch);
+  const clearRecent = useExperience((state) => state.clearRecent);
   const role = session?.role;
+  const suggested = (role ? ACTIONS[role] ?? [] : []).slice(0, 3);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -106,6 +148,13 @@ export function GlobalSearch() {
     }
 
     const q = query.toLowerCase();
+    const actionMatches: SearchResult[] = [];
+    (role ? ACTIONS[role] ?? [] : []).forEach((action) => {
+      if (action.title.toLowerCase().includes(q) || action.subtitle.toLowerCase().includes(q)) {
+        actionMatches.push(action);
+      }
+    });
+
     const searchResults: SearchResult[] = [];
     const pages = role ? ROLE_PAGES[role] ?? [] : PUBLIC_PAGES;
     pages.forEach((page) => {
@@ -187,6 +236,34 @@ export function GlobalSearch() {
       });
     }
 
+    demoNotices.forEach((notice, index) => {
+      if (notice.title.toLowerCase().includes(q) || notice.body.toLowerCase().includes(q)) {
+        searchResults.push({
+          id: `notice-${index}`,
+          type: "page",
+          title: notice.title,
+          subtitle: `Notice · ${notice.date}`,
+          href: role === "school_admin" ? "/admin/notices" : role === "student" ? "/student/notices" : role === "parent" ? "/parent/notices" : "/notices",
+        });
+      }
+    });
+
+    if (role === "school_admin" || role === "student") {
+      demoDocuments.forEach((document) => {
+        const student = demoStudents.find((item) => item.id === document.studentId);
+        const label = `${document.docType.replaceAll("_", " ")} ${student ? student.firstName : ""}`.toLowerCase();
+        if (label.includes(q) || document.qrToken.includes(q)) {
+          searchResults.push({
+            id: document.id,
+            type: "page",
+            title: document.docType.replaceAll("_", " "),
+            subtitle: student ? `${student.firstName} ${student.lastName}` : "Document",
+            href: role === "school_admin" ? "/admin/documents" : "/student/documents",
+          });
+        }
+      });
+    }
+
     if (role === "super_admin") {
       demoSchools.forEach((school) => {
         if (
@@ -205,7 +282,8 @@ export function GlobalSearch() {
       });
     }
 
-    setResults(searchResults.slice(0, 8));
+    // Actions first — the palette should offer to do the thing, then to go to it.
+    setResults([...actionMatches, ...searchResults].slice(0, 8));
     setSelectedIndex(0);
   }, [query, role, session]);
 
@@ -213,6 +291,7 @@ export function GlobalSearch() {
     if (result.studentId && role === "parent") {
       setSelectedChildId(result.studentId);
     }
+    rememberSearch({ title: result.title, href: result.href, type: result.type });
     router.push(result.href);
     setIsOpen(false);
     setQuery("");
@@ -234,7 +313,7 @@ export function GlobalSearch() {
     }
   };
 
-  const getTypeIcon = (type: string) => {
+  const getTypeIcon = (type: ResultType) => {
     switch (type) {
       case "student":
         return (
@@ -246,6 +325,12 @@ export function GlobalSearch() {
         return (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        );
+      case "action":
+        return (
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         );
       case "class":
@@ -261,12 +346,15 @@ export function GlobalSearch() {
     }
   };
 
+  // Category tabs: Go to / Do / Recent
+  const [selectedCategory, setSelectedCategory] = useState<Category>("go");
+
   if (!isOpen) {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="h-9 px-3 rounded-md glass-panel flex items-center gap-2 text-sm text-ink/60 dark:text-mist/60 hover:text-ink dark:hover:text-mist transition-colors"
-        title="Search (Cmd+K)"
+        className="h-11 px-3 rounded-md glass-panel flex items-center gap-2 text-sm text-ink/60 dark:text-mist/60 hover:text-ink dark:hover:text-mist transition-colors"
+        title="Search and actions (Cmd+K)"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -293,7 +381,7 @@ export function GlobalSearch() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={role === "school_admin" ? "Search students, teachers, classes..." : role ? "Search your pages..." : "Search the school site..."}
+            placeholder={role === "school_admin" ? "Search students, teachers, or type an action..." : role ? "Search pages or type an action..." : "Search the school site..."}
             className="flex-1 h-12 px-3 bg-transparent text-ink dark:text-mist placeholder-ink/40 dark:placeholder-mist/40 focus:outline-none"
             autoFocus
           />
@@ -301,11 +389,89 @@ export function GlobalSearch() {
             ESC
           </kbd>
         </div>
+
+        {/* Category Tabs */}
+        <div className="flex border-b border-ink/10 dark:border-mist/10">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("go")}
+            className={`px-4 py-2 text-sm font-medium ${
+              selectedCategory === "go"
+                ? "text-marigold border-b-2 border-marigold"
+                : "text-ink/60 dark:text-mist/60 hover:text-marigold"
+            }`}
+            aria-label="Go to pages"
+          >
+            Go to
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("do")}
+            className={`px-4 py-2 text-sm font-medium ${
+              selectedCategory === "do" ? "text-marigold border-b-2 border-marigold" : "text-ink/60 dark:text-mist/60 hover:text-marigold"
+            }`}
+            aria-label="Do actions"
+          >
+            Do
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("recent")}
+            className={`px-4 py-2 text-sm font-medium ${
+              selectedCategory === "recent" ? "text-marigold border-b-2 border-marigold" : "text-ink/60 dark:text-mist/60 hover:text-marigold"
+            }`}
+            aria-label="Recent searches"
+          >
+            Recent
+          </button>
+        </div>
+
         <div className="max-h-96 overflow-y-auto">
-          {results.length === 0 ? (
-            <div className="py-12 text-center text-ink/50 dark:text-mist/50 text-sm">
-              {query ? "No results found" : "Type to search..."}
+          {!query ? (
+            <div className="py-2">
+              {recent.length > 0 && (
+                <div>
+                  <div className="px-4 py-2 flex items-center justify-between text-xs text-ink/50">
+                    <span>Recent</span>
+                    <button type="button" className="underline" onClick={clearRecent}>Clear</button>
+                  </div>
+                  {recent.map((item) => (
+                    <button
+                      key={`${item.href}-${item.title}`}
+                      type="button"
+                      onClick={() => openResult({ id: item.href, type: "page", title: item.title, subtitle: item.type, href: item.href })}
+                      className="w-full px-4 py-3 text-left text-sm hover:bg-ink/5 dark:hover:bg-mist/10"
+                    >
+                      {item.title}
+                      <span className="block text-xs text-ink/50">{item.type}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {suggested.length > 0 && (
+                <div>
+                  <div className="px-4 py-2 text-xs text-ink/50">Suggested actions</div>
+                  {suggested.map((action) => (
+                    <button
+                      key={action.id}
+                      type="button"
+                      onClick={() => openResult(action)}
+                      className="w-full px-4 py-3 flex items-center gap-3 text-left text-sm hover:bg-ink/5 dark:hover:bg-mist/10"
+                    >
+                      <span className="flex-shrink-0 p-1.5 rounded bg-marigold/15 text-marigold">{getTypeIcon(action.type)}</span>
+                      {action.title}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {recent.length === 0 && suggested.length === 0 && (
+                <div className="py-12 text-center text-ink/50 dark:text-mist/50 text-sm">
+                  Type to search students, classes, notices, and pages
+                </div>
+              )}
             </div>
+          ) : selectedCategory === "go" ? results.length === 0 ? (
+            <div className="py-12 text-center text-ink/50 dark:text-mist/50 text-sm">No results found</div>
           ) : (
             <div className="py-2">
               {results.map((result, index) => (
@@ -328,11 +494,41 @@ export function GlobalSearch() {
                 </button>
               ))}
             </div>
+          ) : selectedCategory === "do" ? actionMatches.length === 0 ? (
+            <div className="py-12 text-center text-ink/50 dark:text-mist/50 text-sm">No actions match</div>
+          ) : (
+            <div className="py-2">
+              {actionMatches.map((action) => (
+                <button
+                  key={action.id}
+                  onClick={() => openResult(action)}
+                  className={`w-full px-4 py-3 flex items-center gap-3 text-left text-sm hover:bg-ink/5 dark:hover:bg-mist/10`}
+                >
+                  <span className="flex-shrink-0 p-1.5 rounded bg-marigold/15 text-marigold">{getTypeIcon(action.type)}</span>
+                  {action.title}
+                </button>
+              ))}
+            </div>
+          ) : recent.length === 0 && suggested.length === 0 ? (
+            <div className="py-12 text-center text-ink/50 dark:text-mist/50 text-sm">No recent searches</div>
+          ) : (
+            <div className="py-2">
+              {recent.map((item) => (
+                <button
+                  key={`${item.href}-${item.title}`}
+                  onClick={() => openResult({ id: item.href, type: "page", title: item.title, subtitle: item.type, href: item.href })}
+                  className="w-full px-4 py-3 text-left text-sm hover:bg-ink/5 dark:hover:bg-mist/10"
+                >
+                  {item.title}
+                  <span className="block text-xs text-ink/50">{item.type}</span>
+                </button>
+              ))}
+            </div>
           )}
         </div>
         <div className="px-4 py-2 border-t border-ink/10 dark:border-mist/10 flex items-center gap-4 text-xs text-ink/50 dark:text-mist/50">
           <span className="flex items-center gap-1">
-            <kbd className="bg-ink/10 dark:bg-mist/10 px-1 rounded">↑↓</kbd>
+            <kbd className="bg-ink/10 dark:bg-mist/10 px-1">↑↓</kbd>
             Navigate
           </span>
           <span className="flex items-center gap-1">
