@@ -130,43 +130,84 @@ export function ExperienceSettings() {
       </section>
 
       <section className="glass-panel p-5">
-        <h2 className="font-display text-lg mb-2">Sign-in and privacy</h2>
-        <label className="flex items-center gap-3 min-h-11 text-sm mb-3">
-          <input type="checkbox" checked={twoFactor} onChange={(event) => setTwoFactor(event.target.checked)} />
-          Ask for an authenticator code on the next sign-in
-        </label>
-        {twoFactor && (
-          <p className="text-sm mb-3 rounded-md bg-ink/5 dark:bg-mist/10 p-3">
-            Demo setup code <span className="font-mono">KB-DEMO-2FA</span>. A live school would show a QR code from its identity provider.
-          </p>
-        )}
-        <ul className="space-y-2">
-          {sessions.map((item) => (
-            <li key={item.id} className="flex items-center justify-between gap-3 text-sm">
-              <span>{item.device} · {item.place}{item.current ? " · this device" : ""}</span>
-              {!item.current && (
-                <button type="button" className="h-11 px-3 text-ember" onClick={() => revokeSession(item.id)}>
-                  Revoke
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
-        <button
-          type="button"
-          className="mt-3 h-11 px-3 rounded-md border border-ink/20 text-sm"
-          onClick={() => {
-            const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), note: "Demo export of preferences stored in this browser." }, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "kinbridge-data.json";
-            link.click();
-            URL.revokeObjectURL(url);
-          }}
-        >
-          Download my data
-        </button>
+        <h2 className="font-display text-lg mb-2">Privacy & role access</h2>
+        <p className="text-sm text-ink/60 dark:text-mist/60 mb-4">
+          This section shows, in plain language, what data and features this role can access.
+          The database is the real security boundary — these are the RLS policies in effect.
+        </p>
+        <div className="space-y-4">
+          {/* Role access table */}
+          {["super_admin", "school_admin", "teacher", "parent", "student"].map((roleId) => {
+            const roleLabels: Record<string, string> = {
+              super_admin: "Super Admin",
+              school_admin: "School Admin",
+              teacher: "Teacher",
+              parent: "Parent",
+              student: "Student",
+            };
+            const roleData: Record<string, string[]> = {
+              super_admin: [
+                "All schools at tenant level (name, status, approvals)",
+                "Not student-level data by default",
+                "Can approve/suspend schools",
+                "Can manage users across schools",
+                "Students-per-school and board-type reports"
+              ],
+              school_admin: [
+                "Everything within their own school",
+                "Students, teachers, classes in their school",
+                "Attendance, fees, results for their school",
+                "Can generate documents and notices",
+                "Can view school-level analytics"
+              ],
+              teacher: [
+                "Only the sections/subjects they're assigned to teach",
+                "Students in their sections only",
+                "Attendance for their sections only",
+                "Grades and results for their students only",
+                "Cannot see data from other teachers' sections"
+              ],
+              parent: [
+                "Only their own linked child(ren), via student_parent_links",
+                "Attendance, fees, results for own children only",
+                "Messages from own children's teachers only",
+                "Cannot see other families' data",
+                "Child switcher appears when there are multiple children"
+              ],
+              student: [
+                "Only their own record",
+                "Their own attendance, fees, homework, results",
+                "Documents issued to them only",
+                "Cannot access other students' data",
+                "QR verification portal is public by design"
+              ],
+            };
+            return (
+              <div key={roleId} className="glass-panel p-4 rounded-lg border border-ink/10 dark:border-mist/10">
+                <h3 className="font-display font-medium text-ink dark:text-mist mb-3">
+                  {roleLabels[roleId]} access
+                </h3>
+                <ul className="space-y-2 text-sm text-ink/60 dark:text-mist/60">
+                  {roleData[roleId].map((item, index) => (
+                    <li key={index}>
+                      • {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+          {/* Cross-role footer */}
+          <div className="pt-4 border-t border-ink/10 dark:border-mist/10">
+            <p className="text-xs uppercase tracking-wide text-ink/50 dark:text-mist/50 mb-2">
+              Security design reference
+            </p>
+            <p className="text-xs text-ink/40 dark:text-mist/40">
+              Based on architecture.md RBAC design. Real enforcement lives in RLS policies in schema.sql.
+              This page documents the policies — making them visible builds trust with schools and families.
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );
