@@ -31,7 +31,7 @@ export function Footer() {
           <span className="font-medium mb-1">For schools</span>
           <Link href="/get-started" className="text-ink/60 dark:text-mist/60 hover:text-marigold">Bring Kinbridge to your school</Link>
         </div>
-        <p className="text-ink/40 dark:text-mist/40 col-span-1 sm:col-span-2 lg:col-span-5 pt-8 border-t border-ink/10 dark:border-mist/10 mt-4">A Legendbeloved product</p>
+        
       </div>
     </footer>
   );

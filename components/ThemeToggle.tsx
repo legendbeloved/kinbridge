@@ -37,16 +37,16 @@ export function ThemeToggle() {
 
   return (
     <div
-      className="relative flex items-center rounded-lg p-0.5 bg-ink/8 dark:bg-mist/10"
+      className="relative flex items-center rounded-lg bg-ink/8 dark:bg-mist/10 p-1 transition-colors duration-200"
       role="group"
       aria-label="Choose theme"
     >
       {/* Sliding active pill */}
       <div
-        className="absolute h-[calc(100%-4px)] rounded-md bg-white dark:bg-ink shadow-sm border border-ink/8 dark:border-mist/10 transition-all duration-200 ease-in-out"
+        className="absolute inset-0 rounded-md bg-white dark:bg-ink shadow-sm border border-ink/8 dark:border-mist/10 transition-all duration-200 ease-in-out"
         style={{
-          width: "calc(33.333% - 2px)",
-          left: `calc(${MODES.findIndex((m) => m.id === theme)} * 33.333% + 2px)`,
+          width: "100%",
+          left: 0,
         }}
       />
       {MODES.map((mode) => (
@@ -55,11 +55,11 @@ export function ThemeToggle() {
           onClick={() => setTheme(mode.id)}
           title={mode.label}
           aria-pressed={theme === mode.id}
-          className={`relative z-10 flex items-center justify-center w-8 h-7 rounded-md transition-colors duration-150 ${
+          className={`relative z-10 flex items-center justify-center rounded-md transition-colors duration-150 ${
             theme === mode.id
               ? "text-marigold"
               : "text-ink/40 dark:text-mist/40 hover:text-ink/70 dark:hover:text-mist/70"
-          }`}
+          } w-full sm:w-[48px] lg:w-[44px]`}
         >
           {mode.icon}
           <span className="sr-only">{mode.label}</span>
