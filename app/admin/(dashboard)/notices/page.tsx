@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { Button } from "@/components/Button";
+import { DeliveryReport } from "@/components/DeliveryReport";
 
 type Notice = {
   id: string;
@@ -23,6 +24,7 @@ export default function AdminNoticesPage() {
   const [body, setBody] = useState("");
   const [posting, setPosting] = useState(false);
   const [error, setError] = useState("");
+  const [deliveryNoticeId, setDeliveryNoticeId] = useState<string | null>(null);
 
   const [instruction, setInstruction] = useState("");
   const [drafting, setDrafting] = useState(false);
@@ -123,12 +125,20 @@ export default function AdminNoticesPage() {
           <li key={n.id} className="glass-panel p-5">
             <div className="flex items-center justify-between mb-1.5">
               <p className="font-mono text-xs text-bridgewater dark:text-bridgewaterDark">{n.date}</p>
-              <div className="flex gap-1.5">
-                {n.channels.map((c) => (
-                  <span key={c} className="text-[10px] px-2 py-0.5 rounded-full bg-sage/20 text-sage dark:text-sageDark">
-                    {c}
-                  </span>
-                ))}
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setDeliveryNoticeId(n.id)}
+                  className="text-xs text-ink/50 dark:text-mist/50 hover:text-bridgewater transition-colors"
+                >
+                  Delivery report
+                </button>
+                <div className="flex gap-1.5">
+                  {n.channels.map((c) => (
+                    <span key={c} className="text-[10px] px-2 py-0.5 rounded-full bg-sage/20 text-sage dark:text-sageDark">
+                      {c}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
             <h3 className="font-display font-medium mb-1">{n.title}</h3>
@@ -136,6 +146,12 @@ export default function AdminNoticesPage() {
           </li>
         ))}
       </ul>
+      {deliveryNoticeId && (
+        <DeliveryReport
+          noticeId={deliveryNoticeId}
+          onClose={() => setDeliveryNoticeId(null)}
+        />
+      )}
     </div>
   );
 }

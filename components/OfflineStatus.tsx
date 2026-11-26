@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useExperience, type QueueStatus } from "@/lib/experience";
@@ -7,7 +7,7 @@ import { GlassSeal } from "@/components/GlassSeal";
 
 const STATUS_LABEL: Record<QueueStatus, string> = {
   pending: "Working offline",
-  syncing: "Syncing…",
+  syncing: "Syncingâ€¦",
   synced: "All changes synced",
   failed: "Needs retry",
 };
@@ -30,7 +30,7 @@ export function OfflineStatus() {
     if (ids.length === 0) return;
     setSyncing(true);
     ids.forEach((id) => setQueueStatus(id, "syncing"));
-    // Demo sync: step each write through syncing → synced → gone.
+    // Demo sync: step each write through syncing â†’ synced â†’ gone.
     window.setTimeout(() => {
       ids.forEach((id) => setQueueStatus(id, "synced"));
       window.setTimeout(() => {
@@ -72,7 +72,7 @@ export function OfflineStatus() {
 
   const statusLabel = online
     ? waiting.length > 0
-      ? STATUS_LABEL[synced ? "synced" : "syncing"] + ` (${waiting.length} waiting)`
+      ? STATUS_LABEL[syncing ? "syncing" : "synced"] + ` (${waiting.length} waiting)`
       : STATUS_LABEL.synced
     : STATUS_LABEL.pending;
 
@@ -82,8 +82,8 @@ export function OfflineStatus() {
         <span>
           {online
             ? waiting.length > 0
-              ? `Working offline — ${waiting.length} change${waiting.length === 1 ? "" : "s"} saved on this device`
-              : "All changes synced — " + (queue.length > 0 ? "✓ " : "")
+              ? `Working offline â€” ${waiting.length} change${waiting.length === 1 ? "" : "s"} saved on this device`
+              : "All changes synced â€” " + (queue.length > 0 ? "âœ“ " : "")
             : "You are offline. Saves are kept on this device and go through when you reconnect."}
         </span>
         {online && waiting.length > 0 && !syncing && (
@@ -103,7 +103,7 @@ export function OfflineStatus() {
               {queue.map((item) => (
                 <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span>{item.label}</span>
-                  <span className="text-ink/50 dark:text-mist/50"> · saved {item.at}</span>
+                  <span className="text-ink/50 dark:text-mist/50"> Â· saved {item.at}</span>
                   <span
                     className={
                       item.status === "failed"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useExperience } from "@/lib/experience";
 
 interface BulkAction {
   label: string;
@@ -240,10 +241,12 @@ export function useAttendanceGridItems(
     [student.id]: defaultValue,
   }));
 
-  const [values, setValues] = useState<{ [key: string]: string }>(initialValues.reduce(
-    (acc, curr) => ({ ...acc, [curr.id]: defaultValue }),
-    {}
-  ));
+  const [values, setValues] = useState<{ [key: string]: string }>(
+    initialValues.reduce<{ [key: string]: string }>(
+      (acc, curr) => ({ ...acc, [(curr.id as string)]: defaultValue }),
+      {}
+    )
+  );
 
   const handleChange = (studentId: string, value: string) => {
     setValues((prev) => ({ ...prev, [studentId]: value }));
@@ -287,9 +290,9 @@ export function useMarksGridItems(
   }));
 
   const [values, setValues] = useState<{ [key: string]: string[] }>(
-    initialValues.reduce((acc, curr, i) => ({
+    initialValues.reduce<{ [key: string]: string[] }>((acc, curr) => ({
       ...acc,
-      [curr.id]: curr.id === students[0].id ? subjects.map(() => "0") : acc[curr.id] ?? [],
+      [(Object.keys(curr)[0] as string)]: subjects.map(() => "0"),
     }), {})
   );
 

@@ -9,6 +9,7 @@ import { QuickActions, useAdminQuickActions } from "@/components/QuickActions";
 import { ActivityFeed } from "@/components/ActivityFeed";
 import { ContextualHelp } from "@/components/ContextualHelp";
 import { demoActivities } from "@/lib/demo-data";
+import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 
 const groups: ShellGroup[] = [
   {
@@ -58,6 +59,8 @@ const groups: ShellGroup[] = [
       { href: "/admin/notices", label: "notices" },
       { href: "/admin/broadcast", label: "broadcast" },
       { href: "/admin/documents", label: "documents" },
+      { href: "/admin/analytics", label: "analytics" },
+      { href: "/admin/audit-log", label: "auditLog" },
       { href: "/admin/settings", label: "settings" },
     ],
   },
@@ -78,6 +81,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <>
+      <AnnouncementBanner />
       <DashboardShell
         homeHref="/admin"
         groups={groups}

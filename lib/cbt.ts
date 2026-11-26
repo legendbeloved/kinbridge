@@ -1,4 +1,4 @@
-export type CbtQuestion = {
+﻿export type CbtQuestion = {
   id: string;
   prompt: string;
   options: [string, string, string, string];
@@ -54,14 +54,14 @@ export const cbtPapers: CbtPaper[] = [
     questions: [
       {
         id: "q1",
-        prompt: "What is 7 × 8?",
+        prompt: "What is 7 Ã— 8?",
         options: ["54", "56", "64", "48"],
         answer: 1,
       },
       {
         id: "q2",
         prompt: "The angles inside a triangle add up to",
-        options: ["90°", "180°", "270°", "360°"],
+        options: ["90Â°", "180Â°", "270Â°", "360Â°"],
         answer: 1,
       },
       {
@@ -250,4 +250,46 @@ export function formatClock(seconds: number) {
   const minutes = Math.floor(safe / 60);
   const rest = safe % 60;
   return `${minutes}:${rest.toString().padStart(2, "0")}`;
+}
+
+
+// --- Extended types for question bank and paper editor ---
+export type BankQuestion = CbtQuestion & {
+  topic?: string;
+  subject?: string;
+  difficulty?: "easy" | "medium" | "hard";
+  explanation?: string;
+  tags?: string[];
+};
+
+export function readBank(): BankQuestion[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem("kinbridge_cbt_bank");
+    return raw ? (JSON.parse(raw) as BankQuestion[]) : [];
+  } catch { return []; }
+}
+
+export function saveBank(questions: BankQuestion[]): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem("kinbridge_cbt_bank", JSON.stringify(questions));
+}
+
+export type ExtendedCbtPaper = CbtPaper & {
+  closesOn?: string;
+  instructions?: string;
+  shuffleQuestions?: boolean;
+  shuffleOptions?: boolean;
+  maxAttempts?: number;
+  status?: "draft" | "published" | "closed";
+};
+
+export function savePaper(paper: ExtendedCbtPaper): void {
+  if (typeof window === "undefined") return;
+  const existing: ExtendedCbtPaper[] = JSON.parse(
+    window.localStorage.getItem("kinbridge_cbt_papers_ext") ?? "[]"
+  );
+  const idx = existing.findIndex((p) => p.id === paper.id);
+  if (idx >= 0) existing[idx] = paper; else existing.push(paper);
+  window.localStorage.setItem("kinbridge_cbt_papers_ext", JSON.stringify(existing));
 }

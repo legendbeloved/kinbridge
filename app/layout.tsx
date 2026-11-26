@@ -30,6 +30,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
         />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#2A6F73" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Kinbridge" />
       </head>
       <body className="font-body bg-mist text-ink dark:bg-ink dark:text-mist min-h-screen flex flex-col">
         <ThemeProvider>

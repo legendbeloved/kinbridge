@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -34,7 +34,7 @@ const PUBLIC_PAGES: SearchResult[] = [
   { id: "contact", type: "page", title: "Contact", subtitle: "Reach the school office", href: "/contact" },
 ];
 
-// The "Do" half of the palette — actions a role can start, not just pages to open.
+// The "Do" half of the palette â€” actions a role can start, not just pages to open.
 const ACTIONS: Record<string, SearchResult[]> = {
   school_admin: [
     { id: "a-attendance", type: "action", title: "Mark today's attendance", subtitle: "Do", href: "/admin/attendance" },
@@ -108,6 +108,7 @@ export function GlobalSearch() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
+  const [actionMatches, setActionMatches] = useState<SearchResult[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -148,10 +149,10 @@ export function GlobalSearch() {
     }
 
     const q = query.toLowerCase();
-    const actionMatches: SearchResult[] = [];
+    const localActionMatches: SearchResult[] = [];
     (role ? ACTIONS[role] ?? [] : []).forEach((action) => {
       if (action.title.toLowerCase().includes(q) || action.subtitle.toLowerCase().includes(q)) {
-        actionMatches.push(action);
+        localActionMatches.push(action);
       }
     });
 
@@ -178,7 +179,7 @@ export function GlobalSearch() {
             id: student.id,
             type: "student",
             title: `${student.firstName} ${student.lastName}`,
-            subtitle: `${sectionKey} · ${student.admissionNumber}`,
+            subtitle: `${sectionKey} Â· ${student.admissionNumber}`,
             href: role === "school_admin" ? `/admin/students/${student.id}` : "/teacher/progress",
             studentId: student.id,
           });
@@ -196,7 +197,7 @@ export function GlobalSearch() {
               id: student.id,
               type: "student",
               title: `${student.firstName} ${student.lastName}`,
-              subtitle: `${student.className}-${student.section} · your child`,
+              subtitle: `${student.className}-${student.section} Â· your child`,
               href: "/parent",
               studentId: student.id,
             });
@@ -215,7 +216,7 @@ export function GlobalSearch() {
             id: teacher.id,
             type: "teacher",
             title: teacher.name,
-            subtitle: `${teacher.subject} · ${teacher.employeeId}`,
+            subtitle: `${teacher.subject} Â· ${teacher.employeeId}`,
             href: "/admin/teachers",
           });
         }
@@ -242,7 +243,7 @@ export function GlobalSearch() {
           id: `notice-${index}`,
           type: "page",
           title: notice.title,
-          subtitle: `Notice · ${notice.date}`,
+          subtitle: `Notice Â· ${notice.date}`,
           href: role === "school_admin" ? "/admin/notices" : role === "student" ? "/student/notices" : role === "parent" ? "/parent/notices" : "/notices",
         });
       }
@@ -275,15 +276,16 @@ export function GlobalSearch() {
             id: school.id,
             type: "school",
             title: school.name,
-            subtitle: `${school.city} · ${school.status}`,
+            subtitle: `${school.city} Â· ${school.status}`,
             href: `/super-admin/schools/${school.id}`,
           });
         }
       });
     }
 
-    // Actions first — the palette should offer to do the thing, then to go to it.
-    setResults([...actionMatches, ...searchResults].slice(0, 8));
+    // Actions first â€” the palette should offer to do the thing, then to go to it.
+    setActionMatches(localActionMatches);
+    setResults([...localActionMatches, ...searchResults].slice(0, 8));
     setSelectedIndex(0);
   }, [query, role, session]);
 
@@ -361,7 +363,7 @@ export function GlobalSearch() {
         </svg>
         <span className="hidden sm:inline">Search</span>
         <kbd className="hidden sm:inline-flex ml-auto text-xs bg-ink/10 dark:bg-mist/10 px-1.5 py-0.5 rounded">
-          ⌘K
+          âŒ˜K
         </kbd>
       </button>
     );
@@ -528,11 +530,11 @@ export function GlobalSearch() {
         </div>
         <div className="px-4 py-2 border-t border-ink/10 dark:border-mist/10 flex items-center gap-4 text-xs text-ink/50 dark:text-mist/50">
           <span className="flex items-center gap-1">
-            <kbd className="bg-ink/10 dark:bg-mist/10 px-1">↑↓</kbd>
+            <kbd className="bg-ink/10 dark:bg-mist/10 px-1">â†‘â†“</kbd>
             Navigate
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="bg-ink/10 dark:bg-mist/10 px-1 rounded">↵</kbd>
+            <kbd className="bg-ink/10 dark:bg-mist/10 px-1 rounded">â†µ</kbd>
             Select
           </span>
           <span className="flex items-center gap-1">

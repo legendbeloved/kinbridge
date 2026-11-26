@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import { Button } from "@/components/Button";
 import { demoFeeStructures, demoStudents, demoFees } from "@/lib/demo-data";
+import { FeeReminderConfig } from "@/components/FeeReminderConfig";
 
 export default function FeesAdminPage() {
   const [structures, setStructures] = useState(demoFeeStructures);
@@ -80,6 +81,10 @@ export default function FeesAdminPage() {
         {pending.length === 0 && (
           <p className="p-6 text-center text-sm text-ink/50 dark:text-mist/50">Nothing pending — fully collected.</p>
         )}
+      </div>
+
+      <div className="mt-10">
+        <FeeReminderConfig />
       </div>
     </div>
   );

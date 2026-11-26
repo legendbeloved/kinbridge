@@ -30,6 +30,9 @@ export default function StudentsPage() {
           <Link href="/admin/alumni" className="text-sm text-bridgewater dark:text-bridgewaterDark hover:underline self-center">
             View alumni
           </Link>
+          <Link href="/admin/students/import" className="text-sm text-bridgewater dark:text-bridgewaterDark hover:underline self-center">
+            Import CSV
+          </Link>
           <Link href="/admin/students/new">
             <Button>Add student</Button>
           </Link>

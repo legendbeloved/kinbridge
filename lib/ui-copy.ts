@@ -48,6 +48,11 @@ const copy = {
   learning: { en: "Learning", hi: "पढ़ाई", kn: "ಕಲಿಕೆ" },
   largeText: { en: "Larger text", hi: "बड़ा पाठ", kn: "ದೊಡ್ಡ ಅಕ್ಷರ" },
   language: { en: "English", hi: "हिन्दी", kn: "ಕನ್ನಡ" },
+  analytics: { en: "Analytics", hi: "विश्लेषण", kn: "ವಿಶ್ಲೇಷಣೆ" },
+  auditLog: { en: "Audit Log", hi: "ऑडिट लॉग", kn: "ಆಡಿಟ್ ಲಾಗ್" },
+  health: { en: "Platform Health", hi: "प्लेटफ़ॉर्म स्वास्थ्य", kn: "ಪ್ಲ್ಯಾಟ್‌ಫಾರ್ಮ್ ಆರೋಗ್ಯ" },
+  defaulters: { en: "Defaulters", hi: "बकायेदार", kn: "ಬಾಕಿದಾರರು" },
+  security: { en: "Security", hi: "सुरक्षा", kn: "ಭದ್ರತೆ" },
 } as const;
 
 export type CopyKey = keyof typeof copy;

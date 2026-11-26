@@ -16,6 +16,7 @@ const navItems = [
   { href: "/super-admin/users", label: "Users" },
   { href: "/super-admin/roles", label: "Roles & Permissions" },
   { href: "/super-admin/reports", label: "Reports" },
+  { href: "/super-admin/health", label: "Platform Health" },
 ];
 
 export default function SuperAdminDashboardLayout({ children }: { children: React.ReactNode }) {

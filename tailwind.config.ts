@@ -51,8 +51,29 @@ const config: Config = {
       transitionTimingFunction: {
         settle: "cubic-bezier(0.34,1.56,0.64,1)",
       },
+      animation: {
+        "fade-in": "fadeIn 0.2s ease-out",
+        "slide-up": "slideUp 0.25s cubic-bezier(0.34,1.56,0.64,1)",
+        "slide-in-right": "slideInRight 0.25s cubic-bezier(0.34,1.56,0.64,1)",
+        "slide-in-left": "slideInLeft 0.25s cubic-bezier(0.34,1.56,0.64,1)",
+        "scale-in": "scaleIn 0.2s cubic-bezier(0.34,1.56,0.64,1)",
+        "pulse-ring": "pulseRing 1.5s cubic-bezier(0.4,0,0.6,1) infinite",
+      },
+      keyframes: {
+        fadeIn: { from: { opacity: "0" }, to: { opacity: "1" } },
+        slideUp: { from: { opacity: "0", transform: "translateY(10px)" }, to: { opacity: "1", transform: "translateY(0)" } },
+        slideInRight: { from: { opacity: "0", transform: "translateX(20px)" }, to: { opacity: "1", transform: "translateX(0)" } },
+        slideInLeft: { from: { opacity: "0", transform: "translateX(-20px)" }, to: { opacity: "1", transform: "translateX(0)" } },
+        scaleIn: { from: { opacity: "0", transform: "scale(0.95)" }, to: { opacity: "1", transform: "scale(1)" } },
+        pulseRing: { "0%, 100%": { opacity: "1" }, "50%": { opacity: "0.4" } },
+      },
+      spacing: {
+        "18": "4.5rem",
+        "22": "5.5rem",
+      },
     },
   },
   plugins: [],
 };
+
 export default config;

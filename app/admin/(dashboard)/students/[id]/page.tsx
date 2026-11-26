@@ -8,12 +8,14 @@ import { demoStudents, demoAttendanceSummary, demoResults, demoFees, demoResultH
 import { ResultTrend } from "@/components/ResultTrend";
 import { CbtRecorded } from "@/components/CbtRecorded";
 import { CbtExtraTime } from "@/components/CbtExtraTime";
+import { StudentIDCard } from "@/components/StudentIDCard";
 
 export default function StudentDetailPage({ params }: { params: { id: string } }) {
   const student = demoStudents.find((s) => s.id === params.id);
   const [summary, setSummary] = useState<string | null>(null);
   const [summarySource, setSummarySource] = useState<"gemini" | "demo" | null>(null);
   const [loadingSummary, setLoadingSummary] = useState(false);
+  const [showIdCard, setShowIdCard] = useState(false);
 
   if (!student) notFound();
 
@@ -53,9 +55,15 @@ export default function StudentDetailPage({ params }: { params: { id: string } }
             {student.className}-{student.section} · {student.admissionNumber}
           </p>
         </div>
-        <Link href={`/admin/documents?student=${student.id}`}>
-          <Button variant="secondary">Generate document</Button>
-        </Link>
+        <div className="flex gap-2 flex-wrap">
+          <Button variant="secondary" onClick={() => setShowIdCard(true)}>ID Card</Button>
+          <Link href={`/admin/students/${student.id}/report-card`}>
+            <Button variant="secondary">Report Card</Button>
+          </Link>
+          <Link href={`/admin/documents?student=${student.id}`}>
+            <Button variant="secondary">Generate document</Button>
+          </Link>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-3 gap-4 mb-8">
@@ -133,6 +141,16 @@ export default function StudentDetailPage({ params }: { params: { id: string } }
             </p>
           )}
         </div>
+      )}
+      {showIdCard && (
+        <StudentIDCard
+          studentName={`${student.firstName} ${student.lastName}`}
+          admissionNo={student.admissionNumber}
+          className={student.className}
+          section={student.section}
+          dob={student.dob ?? ""}
+          onClose={() => setShowIdCard(false)}
+        />
       )}
     </div>
   );

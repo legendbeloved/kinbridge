@@ -1,17 +1,17 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 
 /**
- * The Glass Seal — Kinbridge's signature element.
+ * The Glass Seal â€” Kinbridge's signature element.
  * Appears whenever something becomes officially verified/final:
  * a document generates, a fee clears, an admission is approved.
- * Not decorative — the glow is a deliberate trust signal.
+ * Not decorative â€” the glow is a deliberate trust signal.
  * 
  * Sizes: inline (28px), success toast (40px), document overlay (large)
  * Animation: spring settle under normal conditions, fade under prefers-reduced-motion
- * Never decorative — if it appears, something real happened.
+ * Never decorative â€” if it appears, something real happened.
  */
 type GlassSealSize = "inline" | "toast" | "document";
 
@@ -25,9 +25,9 @@ type GlassSealProps = {
 
 /**
  * Default sizes per the brand guide:
- * - inline: 28px — appears in tables, buttons, inline feedback
- * - toast: 40px — appears in success toasts
- * - document: large (96px+) — appears on document overlays and verification portal
+ * - inline: 28px â€” appears in tables, buttons, inline feedback
+ * - toast: 40px â€” appears in success toasts
+ * - document: large (96px+) â€” appears on document overlays and verification portal
  */
 const SIZE_DEFAULTS: Record<GlassSealSize, number> = {
   inline: 28,
@@ -42,9 +42,9 @@ function getSealSize(size: GlassSealSize | number | undefined, reducedMotion: bo
   if (typeof size === "number") return size;
   if (reducedMotion) {
     // Under reduced motion, use a smaller, non-animating size
-    return SIZE_DEFAULTS[size] || 28;
+    return (size ? SIZE_DEFAULTS[size] : undefined) ?? 28;
   }
-  return SIZE_DEFAULTS[size] || 96;
+  return (size ? SIZE_DEFAULTS[size] : undefined) ?? 96;
 }
 
 export function GlassSeal({
@@ -65,7 +65,7 @@ export function GlassSeal({
   }, []);
 
   // Use the detected reduced-motion if the prop isn't explicitly set
-  const effective ReducedMotion = reducedMotion || isReducedMotion;
+  const effectiveReducedMotion = reducedMotion || isReducedMotion;
   const sealSize = getSealSize(size, effectiveReducedMotion);
 
   // Determine animation: fade under reduced motion, spring settle otherwise

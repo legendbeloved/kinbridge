@@ -188,7 +188,7 @@ export function ExperienceSettings() {
                   {roleLabels[roleId]} access
                 </h3>
                 <ul className="space-y-2 text-sm text-ink/60 dark:text-mist/60">
-                  {roleData[roleId].map((item, index) => (
+                  {(roleData[roleId] ?? []).map((item, index) => (
                     <li key={index}>
                       • {item}
                     </li>

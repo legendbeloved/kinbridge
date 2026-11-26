@@ -18,6 +18,11 @@
   body {
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(42, 111, 115, 0.3) transparent;
+  }
+  ::selection {
+    background: rgba(233, 162, 59, 0.25);
   }
   img,
   video {
@@ -48,7 +53,11 @@
   :focus-visible {
     outline: 2px solid #E9A23B;
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 6px;
+  }
+  /* Skip to content */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-marigold focus:text-ink focus:rounded-lg focus:font-semibold focus:shadow-glow;
   }
 }
 
@@ -59,11 +68,39 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.06;
+    opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .glass-panel {
-    @apply relative backdrop-blur-glass dark:backdrop-blur-glassDark bg-white/60 dark:bg-white/10 border border-white/30 dark:border-white/10 shadow-glass dark:shadow-glassDark rounded-lg;
+    @apply relative backdrop-blur-glass dark:backdrop-blur-glassDark bg-white/70 dark:bg-white/10 border border-white/40 dark:border-white/10 shadow-glass dark:shadow-glassDark rounded-xl;
+  }
+
+  /* Convenience aliases */
+  .card {
+    @apply glass-panel p-6;
+  }
+
+  .page-title {
+    @apply font-display font-semibold text-2xl tracking-tight;
+  }
+
+  .section-label {
+    @apply text-xs uppercase tracking-widest font-semibold text-ink/40 dark:text-mist/40;
+  }
+
+  .input {
+    @apply h-11 px-3 rounded-lg border border-ink/15 dark:border-mist/15 bg-white/60 dark:bg-white/5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-marigold/40 transition-shadow duration-150;
+  }
+
+  /* Left accent bar for cards */
+  .accent-bar {
+    @apply border-l-[3px] border-marigold pl-4;
+  }
+
+  /* Status dot */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
   }
 }
+

@@ -1,0 +1,21 @@
+{
+  "name": "Kinbridge",
+  "short_name": "Kinbridge",
+  "description": "The bridge between school and home — verified records, real-time communication.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EEF2F6",
+  "theme_color": "#2A6F73",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    { "name": "Pay Fees", "short_name": "Fees", "url": "/fees", "description": "Look up fee status" },
+    { "name": "Check Results", "short_name": "Results", "url": "/results", "description": "View exam results" },
+    { "name": "Verify Document", "short_name": "Verify", "url": "/verify", "description": "Verify a QR document" }
+  ],
+  "screenshots": [],
+  "lang": "en"
+}
