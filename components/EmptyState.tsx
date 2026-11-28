@@ -22,9 +22,12 @@ export function EmptyState({ title, body, action, variant = "empty" }: EmptyStat
   return (
     <div className="glass-panel p-6 text-center" role={isError ? "alert" : "status"}>
       <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }}
+        initial={{ opacity: 0, scale: 0.95, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{
+          duration: 0.3,
+          ease: [0.34, 1.56, 0.64, 1],
+        }}
         className={`mx-auto mb-3 h-10 w-10 rounded-full border-2 ${isError ? "border-ember/50" : "border-ink/15 dark:border-mist/20"}`}
         aria-hidden="true"
       >

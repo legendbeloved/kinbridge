@@ -202,10 +202,10 @@ export function DashboardShell({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`px-2 py-2 rounded-lg text-sm min-h-10 flex items-center gap-2.5 transition-all duration-150 ${
+                      className={`px-2 py-2 rounded-lg text-sm min-h-10 flex items-center gap-2.5 transition-all transition-transform duration-150 ease-settle ${
                         active
                           ? "bg-marigold/12 text-ink dark:text-mist font-semibold border-l-[3px] border-marigold pl-[5px]"
-                          : "hover:bg-ink/5 dark:hover:bg-mist/8 text-ink/70 dark:text-mist/70"
+                          : "hover:bg-ink/5 dark:hover:bg-mist/8 text-ink/70 dark:text-mist/70 hover:scale-102"
                       }`}
                     >
                       <span className={active ? "text-marigold" : "text-ink/40 dark:text-mist/40"}>

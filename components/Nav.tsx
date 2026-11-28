@@ -32,9 +32,6 @@ export function Nav() {
           ))}
         </nav>
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <Link href="/fees" className="hidden md:inline text-sm hover:text-marigold">Pay fees</Link>
-          <Link href="/results" className="hidden lg:inline text-sm hover:text-marigold">Check result</Link>
-          <Link href="/verify" className="hidden xl:inline text-sm hover:text-marigold">Verify</Link>
           <GlobalSearch />
           <div className="hidden sm:block">
             <ThemeToggle />
@@ -69,9 +66,6 @@ export function Nav() {
           ))}
           <div className="flex flex-col gap-3 pt-2 border-t border-ink/10 dark:border-mist/10">
             <ThemeToggle />
-            <Link href="/fees" onClick={() => setOpen(false)} className="hover:text-marigold min-h-11 flex items-center">Pay fees</Link>
-            <Link href="/results" onClick={() => setOpen(false)} className="hover:text-marigold min-h-11 flex items-center">Check result</Link>
-            <Link href="/verify" onClick={() => setOpen(false)} className="hover:text-marigold min-h-11 flex items-center">Verify a document</Link>
             <Link href="/admin/login" onClick={() => setOpen(false)} className="hover:text-marigold min-h-11 flex items-center font-medium">Log in</Link>
           </div>
         </nav>

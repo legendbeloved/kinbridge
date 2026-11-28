@@ -18,13 +18,10 @@ export function Footer() {
         <div className="flex flex-col gap-2">
           <span className="font-medium mb-1">For families</span>
           <Link href="/admissions" className="text-ink/60 dark:text-mist/60 hover:text-marigold">Admissions</Link>
-          <Link href="/fees" className="text-ink/60 dark:text-mist/60 hover:text-marigold">Pay fees</Link>
-          <Link href="/results" className="text-ink/60 dark:text-mist/60 hover:text-marigold">Check result</Link>
           <Link href="/notices" className="text-ink/60 dark:text-mist/60 hover:text-marigold">Notices</Link>
         </div>
         <div className="flex flex-col gap-2">
           <span className="font-medium mb-1">Trust</span>
-          <Link href="/verify" className="text-ink/60 dark:text-mist/60 hover:text-marigold">Verify a document</Link>
           <Link href="/contact" className="text-ink/60 dark:text-mist/60 hover:text-marigold">Contact</Link>
         </div>
         <div className="flex flex-col gap-2">

@@ -37,7 +37,6 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link href="/admissions"><Button size="lg" className="w-full sm:w-auto">Start an admission</Button></Link>
-            <Link href="/verify"><Button size="lg" variant="secondary" className="w-full sm:w-auto">Verify a document</Button></Link>
           </div>
         </div>
 

@@ -55,11 +55,11 @@ export function ThemeToggle() {
           onClick={() => setTheme(mode.id)}
           title={mode.label}
           aria-pressed={theme === mode.id}
-          className={`relative z-10 flex items-center justify-center rounded-md transition-colors duration-150 ${
+          className={`relative z-10 flex items-center justify-center rounded-md transition-colors transition-transform duration-150 ease-settle ${
             theme === mode.id
               ? "text-marigold"
               : "text-ink/40 dark:text-mist/40 hover:text-ink/70 dark:hover:text-mist/70"
-          } w-full sm:w-[48px] lg:w-[44px]`}
+          } w-full sm:w-[48px] lg:w-[44px] hover:scale-102`}
         >
           {mode.icon}
           <span className="sr-only">{mode.label}</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { EmptyState } from "@/components/EmptyState";
 
 /**
@@ -89,7 +90,16 @@ export function ParentPortal({ children, roleLabel, onChildSelect, onLogout }: P
               variant="empty"
             />
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <motion.div
+              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                type: "spring",
+                stiffness: 300,
+                damping: 30,
+              }}
+            >
               {children.map((child) => {
                 // Brand rule: only primary child gets Marigold accent
                 // Primary child is the one most at risk, or the last child if none at risk
@@ -97,9 +107,11 @@ export function ParentPortal({ children, roleLabel, onChildSelect, onLogout }: P
                 const isAtRisk = child.isAtRisk;
 
                 return (
-                  <div
+                  <motion.div
                     key={child.id}
                     className="glass-panel p-5 rounded-lg border-bridgewater/20 border-b-2 hover:border-bridgeware/30 transition-colors"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     aria-label={`Profile for ${child.name}`}
                   >
                     <div className="flex items-start justify-between">
@@ -119,10 +131,10 @@ export function ParentPortal({ children, roleLabel, onChildSelect, onLogout }: P
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           )}
         </div>
 
