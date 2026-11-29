@@ -10,14 +10,16 @@ export type Student = {
   parentName: string;
   parentPhone: string;
   status: "active" | "alumni" | "transferred";
+  picture?: string; // URL to profile picture
+  bio?: string; // Short biography
 };
 
 export const demoStudents: Student[] = [
-  { id: "s1", admissionNumber: "KB2026-014", firstName: "Aisha", lastName: "Rahman", className: "Grade 8", section: "A", dob: "2016-03-12", gender: "Female", parentName: "Imran Rahman", parentPhone: "9845012345", status: "active" },
-  { id: "s2", admissionNumber: "KB2026-015", firstName: "Rohan", lastName: "Patil", className: "Grade 8", section: "A", dob: "2016-05-02", gender: "Male", parentName: "Sunita Patil", parentPhone: "9845012346", status: "active" },
-  { id: "s3", admissionNumber: "KB2026-021", firstName: "Meera", lastName: "Krishnan", className: "Grade 7", section: "B", dob: "2017-01-18", gender: "Female", parentName: "Arun Krishnan", parentPhone: "9845012347", status: "active" },
-  { id: "s4", admissionNumber: "KB2026-022", firstName: "Vivaan", lastName: "Shetty", className: "Grade 7", section: "B", dob: "2017-02-27", gender: "Male", parentName: "Divya Shetty", parentPhone: "9845012348", status: "active" },
-  { id: "s5", admissionNumber: "KB2026-030", firstName: "Zoya", lastName: "Khan", className: "Grade 7", section: "A", dob: "2017-06-09", gender: "Female", parentName: "Farhan Khan", parentPhone: "9845012349", status: "active" },
+  { id: "s1", admissionNumber: "KB2026-014", firstName: "Aisha", lastName: "Rahman", className: "Grade 8", section: "A", dob: "2016-03-12", gender: "Female", parentName: "Imran Rahman", parentPhone: "9845012345", status: "active", picture: "/images/avatars/student1.jpg", bio: "President of the Science Club, passionate about robotics and space exploration." },
+  { id: "s2", admissionNumber: "KB2026-015", firstName: "Rohan", lastName: "Patil", className: "Grade 8", section: "A", dob: "2016-05-02", gender: "Male", parentName: "Sunita Patil", parentPhone: "9845012346", status: "active", picture: "/images/avatars/student2.jpg", bio: "Captain of the football team, also plays cricket and volunteers at the community center." },
+  { id: "s3", admissionNumber: "KB2026-021", firstName: "Meera", lastName: "Krishnan", className: "Grade 7", section: "B", dob: "2017-01-18", gender: "Female", parentName: "Arun Krishnan", parentPhone: "9845012347", status: "active", picture: "/images/avatars/student3.jpg", bio: "Class topper in Mathematics, participates in the school debate team." },
+  { id: "s4", admissionNumber: "KB2026-022", firstName: "Vivaan", lastName: "Shetty", className: "Grade 7", section: "B", dob: "2017-02-27", gender: "Male", parentName: "Divya Shetty", parentPhone: "9845012348", status: "active", picture: "/images/avatars/student4.jpg", bio: "President of the Math Club, aspiring engineer, loves solving puzzles." },
+  { id: "s5", admissionNumber: "KB2026-030", firstName: "Zoya", lastName: "Khan", className: "Grade 7", section: "A", dob: "2017-06-09", gender: "Female", parentName: "Farhan Khan", parentPhone: "9845012349", status: "active", picture: "/images/avatars/student5.jpg", bio: "Violinist in the school orchestra, avid reader of sci-fi novels." },
   { id: "s6", admissionNumber: "KB2026-041", firstName: "Aditya", lastName: "Rao", className: "Grade 6", section: "A", dob: "2018-04-14", gender: "Male", parentName: "Lakshmi Rao", parentPhone: "9845012350", status: "active" },
   { id: "s7", admissionNumber: "KB2026-042", firstName: "Ishita", lastName: "Bose", className: "Grade 6", section: "A", dob: "2018-08-30", gender: "Female", parentName: "Sandeep Bose", parentPhone: "9845012351", status: "active" },
   { id: "s8", admissionNumber: "KB2026-008", firstName: "Kabir", lastName: "Malhotra", className: "Grade 8", section: "A", dob: "2016-11-05", gender: "Male", parentName: "Neha Malhotra", parentPhone: "9845012352", status: "active" },

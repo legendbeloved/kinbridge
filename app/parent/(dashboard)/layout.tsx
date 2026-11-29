@@ -11,9 +11,9 @@ const PARENT_PHONE = "9845012345";
 
 const groups: ShellGroup[] = [
   {
-    label: "today",
+    label: "dashboard",
     items: [
-      { href: "/parent", label: "today", exact: true },
+      { href: "/parent", label: "dashboard", exact: true },
       { href: "/parent/calendar", label: "calendar" },
       { href: "/parent/inbox", label: "inbox" },
       { href: "/parent/fees", label: "fees" },
@@ -56,7 +56,7 @@ export default function ParentDashboardLayout({ children }: { children: React.Re
       homeHref="/parent"
       groups={groups}
       mobile={[
-        { href: "/parent", label: "today", exact: true },
+        { href: "/parent", label: "dashboard", exact: true },
         { href: "/parent/calendar", label: "calendar" },
         { href: "/parent/inbox", label: "inbox" },
         { href: "/parent/fees", label: "fees" },

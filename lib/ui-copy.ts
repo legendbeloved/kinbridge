@@ -39,6 +39,7 @@ const copy = {
   logout: { en: "Log out", hi: "लॉग आउट", kn: "ಹೊರಹೋಗಿ" },
   more: { en: "More", hi: "और", kn: "ಇನ್ನಷ್ಟು" },
   schoolDay: { en: "School day", hi: "स्कूल का दिन", kn: "ಶಾಲಾ ದಿನ" },
+  dashboard: { en: "Dashboard", hi: "डैशबोर्ड", kn: "ಡ್ಯಾಶುಾರ್ಡ್" },
   people: { en: "People", hi: "लोग", kn: "ಜನರು" },
   money: { en: "Money", hi: "पैसा", kn: "ಹಣ" },
   campus: { en: "Campus", hi: "परिसर", kn: "ಆವರಣ" },

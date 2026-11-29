@@ -11,7 +11,7 @@ const groups: ShellGroup[] = [
   {
     label: "schoolDay",
     items: [
-      { href: "/teacher", label: "today", exact: true },
+      { href: "/teacher", label: "dashboard", exact: true },
       { href: "/teacher/calendar", label: "calendar" },
       { href: "/teacher/attendance", label: "attendance" },
       { href: "/teacher/timetable", label: "timetable" },
@@ -57,7 +57,7 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
         homeHref="/teacher"
         groups={groups}
         mobile={[
-          { href: "/teacher", label: "today", exact: true },
+          { href: "/teacher", label: "dashboard", exact: true },
           { href: "/teacher/attendance", label: "attendance" },
           { href: "/teacher/homework", label: "homework" },
           { href: "/teacher/calendar", label: "calendar" },

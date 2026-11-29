@@ -10,9 +10,9 @@ const STUDENT_ID = "s1";
 
 const groups: ShellGroup[] = [
   {
-    label: "today",
+    label: "dashboard",
     items: [
-      { href: "/student", label: "today", exact: true },
+      { href: "/student", label: "dashboard", exact: true },
       { href: "/student/calendar", label: "calendar" },
       { href: "/student/homework", label: "homework" },
       { href: "/student/tests", label: "tests" },
@@ -53,7 +53,7 @@ export default function StudentDashboardLayout({ children }: { children: React.R
       homeHref="/student"
       groups={groups}
       mobile={[
-        { href: "/student", label: "today", exact: true },
+        { href: "/student", label: "dashboard", exact: true },
         { href: "/student/homework", label: "homework" },
         { href: "/student/tests", label: "tests" },
         { href: "/student/fees", label: "fees" },

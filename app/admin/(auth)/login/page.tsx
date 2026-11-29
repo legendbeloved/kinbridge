@@ -70,6 +70,14 @@ export default function AdminLoginPage() {
         <p className="text-xs text-ink/50 dark:text-mist/50 text-center mt-4">
           Demo mode — admin@kinbridgedemoschool.example / demo1234
         </p>
+        <p className="text-sm text-marigold text-center mt-2">
+          <a
+            href="/auth/reset?type=admin"
+            className="underline hover:text-ember"
+          >
+            Forgot password?
+          </a>
+        </p>
       </div>
     </div>
   );

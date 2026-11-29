@@ -15,7 +15,7 @@ const groups: ShellGroup[] = [
   {
     label: "schoolDay",
     items: [
-      { href: "/admin", label: "today", exact: true },
+      { href: "/admin", label: "dashboard", exact: true },
       { href: "/admin/calendar", label: "calendar" },
       { href: "/admin/attendance", label: "attendance" },
       { href: "/admin/timetable", label: "timetable" },
@@ -86,7 +86,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         homeHref="/admin"
         groups={groups}
         mobile={[
-          { href: "/admin", label: "today", exact: true },
+          { href: "/admin", label: "dashboard", exact: true },
           { href: "/admin/attendance", label: "attendance" },
           { href: "/admin/students", label: "students" },
           { href: "/admin/fees", label: "fees" },
