@@ -1,13 +1,15 @@
-import { LoginForm } from "@/components/LoginForm";
+import { LoginShell } from "@/components/LoginShell";
 
 export default function TeacherLoginPage() {
   return (
-    <LoginForm
-      roleLabel="Kinbridge Teacher"
-      expectedRole="teacher"
+    <LoginShell
+      role="teacher"
+      title="Kinbridge Teacher"
+      subtitle="Log in with the credentials provided by Kinbridge Teacher."
       redirectPath="/teacher"
       demoEmail="rohan.mehta@kinbridgedemoschool.example"
-      demoHint="demo1234"
+      demoPassword="demo1234"
+      resetType="teacher"
     />
   );
 }

@@ -1,13 +1,15 @@
-import { LoginForm } from "@/components/LoginForm";
+import { LoginShell } from "@/components/LoginShell";
 
 export default function ParentLoginPage() {
   return (
-    <LoginForm
-      roleLabel="Kinbridge Parent"
-      expectedRole="parent"
+    <LoginShell
+      role="parent"
+      title="Kinbridge Parent"
+      subtitle="Log in with the credentials provided by Kinbridge Parent."
       redirectPath="/parent"
       demoEmail="imran.rahman@kinbridgedemoschool.example"
-      demoHint="demo1234"
+      demoPassword="demo1234"
+      resetType="parent"
     />
   );
 }

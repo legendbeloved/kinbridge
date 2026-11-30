@@ -1,13 +1,15 @@
-import { LoginForm } from "@/components/LoginForm";
+import { LoginShell } from "@/components/LoginShell";
 
 export default function SuperAdminLoginPage() {
   return (
-    <LoginForm
-      roleLabel="Kinbridge Super Admin"
-      expectedRole="super_admin"
+    <LoginShell
+      role="super_admin"
+      title="Kinbridge Super Admin"
+      subtitle="Platform operations"
       redirectPath="/super-admin"
       demoEmail="owner@kinbridge.example"
-      demoHint="demo1234"
+      demoPassword="demo1234"
+      resetType="super-admin"
     />
   );
 }

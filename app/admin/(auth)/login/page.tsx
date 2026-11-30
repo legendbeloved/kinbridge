@@ -1,13 +1,15 @@
-import { LoginForm } from "@/components/LoginForm";
+import { LoginShell } from "@/components/LoginShell";
 
 export default function AdminLoginPage() {
   return (
-    <LoginForm
-      roleLabel="Kinbridge Admin"
-      expectedRole="school_admin"
+    <LoginShell
+      role="school_admin"
+      title="Kinbridge Admin"
+      subtitle="Log in with the credentials provided by Kinbridge Admin."
       redirectPath="/admin"
       demoEmail="admin@kinbridgedemoschool.example"
-      demoHint="demo1234"
+      demoPassword="demo1234"
+      resetType="admin"
     />
   );
 }
