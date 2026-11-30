@@ -10,7 +10,11 @@ export type AskDrawerProps = {
   suggestions: string[];
 };
 
-type Message = { role: "user" | "assistant"; text: string };
+type Message = {
+  role: "user" | "assistant";
+  text: string;
+  source?: "gemini" | "demo";
+};
 
 export function AskDrawer({ studentId, studentName, suggestions, onClose }: AskDrawerProps & { onClose: () => void }) {
   const [messages, setMessages] = useState<Message[]>([
@@ -36,7 +40,23 @@ export function AskDrawer({ studentId, studentName, suggestions, onClose }: AskD
         body: JSON.stringify({ studentId, message: text }),
       });
       const data = await res.json();
-      setMessages((prev) => [...prev, { role: "assistant", text: data.reply ?? "The school office can help with that." }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: data.reply ?? "The school office can help with that.",
+          source: data.source,
+        },
+      ]);
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: "The school office can help with that.",
+          source: "demo",
+        },
+      ]);
     } finally {
       setSending(false);
     }
@@ -54,9 +74,14 @@ export function AskDrawer({ studentId, studentName, suggestions, onClose }: AskD
           {messages.map((message, index) => (
             <div key={index} className={`flex gap-2 ${message.role === "user" ? "justify-end" : ""}`}>
               {message.role === "assistant" && <GlassSeal size={24} glowing={false} />}
-              <p className={`text-sm glass-panel p-3 max-w-[85%] ${message.role === "user" ? "bg-marigold/15" : ""}`}>
+              <div className={`glass-panel p-3 max-w-[85%] ${message.role === "user" ? "bg-marigold/15" : ""}`}>
                 {message.text}
-              </p>
+                {message.source === "demo" && (
+                  <span className="ml-2 text-[10px] text-ink/40 dark:text-mist/40 bg-mist/30 dark:bg-mist/10 px-1.5 py-0.5 rounded">
+                    demo
+                  </span>
+                )}
+              </div>
             </div>
           ))}
           {sending && <p className="text-xs text-ink/50 dark:text-mist/50">Looking at {studentName}&apos;s record…</p>}

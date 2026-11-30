@@ -82,14 +82,16 @@ export type Teacher = {
   status: "active";
   sectionsTeaching: string[];
   classTeacherOf?: string;
+  picture?: string; // URL to profile picture
+  bio?: string; // Short biography
 };
 
 export const demoTeachers: Teacher[] = [
-  { id: "t1", employeeId: "EMP-101", name: "Rohan Mehta", subject: "Mathematics", qualification: "M.Sc Mathematics, B.Ed", joiningDate: "2014-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"], classTeacherOf: "Grade 7-A" },
-  { id: "t2", employeeId: "EMP-102", name: "Fatima Sheikh", subject: "Science", qualification: "M.Sc Physics, B.Ed", joiningDate: "2017-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"], classTeacherOf: "Grade 7-B" },
-  { id: "t3", employeeId: "EMP-103", name: "Arjun Desai", subject: "Social Studies", qualification: "M.A History, B.Ed", joiningDate: "2020-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"], classTeacherOf: "Grade 8-A" },
-  { id: "t4", employeeId: "EMP-104", name: "Priya Iyer", subject: "English", qualification: "M.A English, B.Ed", joiningDate: "2019-06-01", status: "active", sectionsTeaching: ["Grade 6-A", "Grade 7-A", "Grade 7-B"], classTeacherOf: "Grade 6-A" },
-  { id: "t5", employeeId: "EMP-105", name: "Suresh Kumar", subject: "Computer Science", qualification: "M.Tech CSE", joiningDate: "2021-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"] },
+  { id: "t1", employeeId: "EMP-101", name: "Rohan Mehta", subject: "Mathematics", qualification: "M.Sc Mathematics, B.Ed", joiningDate: "2014-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"], classTeacherOf: "Grade 7-A", picture: "/images/avatars/teacher1.jpg", bio: "Math department lead, coaches the school quiz team, believes every student can love numbers with the right approach." },
+  { id: "t2", employeeId: "EMP-102", name: "Fatima Sheikh", subject: "Science", qualification: "M.Sc Physics, B.Ed", joiningDate: "2017-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"], classTeacherOf: "Grade 7-B", picture: "/images/avatars/teacher2.jpg", bio: "Science teacher and lab coordinator, runs the annual science fair, loves making complex concepts simple." },
+  { id: "t3", employeeId: "EMP-103", name: "Arjun Desai", subject: "Social Studies", qualification: "M.A History, B.Ed", joiningDate: "2020-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"], classTeacherOf: "Grade 8-A", picture: "/images/avatars/teacher3.jpg", bio: "History teacher and debate club mentor, passionate about connecting past events to present-day civic life." },
+  { id: "t4", employeeId: "EMP-104", name: "Priya Iyer", subject: "English", qualification: "M.A English, B.Ed", joiningDate: "2019-06-01", status: "active", sectionsTeaching: ["Grade 6-A", "Grade 7-A", "Grade 7-B"], classTeacherOf: "Grade 6-A", picture: "/images/avatars/teacher4.jpg", bio: "English teacher and drama coach, runs the school literary magazine, believes stories build empathy." },
+  { id: "t5", employeeId: "EMP-105", name: "Suresh Kumar", subject: "Computer Science", qualification: "M.Tech CSE", joiningDate: "2021-06-01", status: "active", sectionsTeaching: ["Grade 7-A", "Grade 7-B", "Grade 8-A"], picture: "/images/avatars/teacher5.jpg", bio: "Computer science teacher and IT coordinator, manages the school computer lab, teaches coding from scratch." },
 ];
 
 export type SchoolClass = { name: string; sections: { name: string; classTeacher: string }[] };
