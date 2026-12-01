@@ -2,7 +2,7 @@
 import { persist, createJSONStorage } from "zustand/middleware";
 
 export type TextSize = "default" | "large";
-export type Language = "en" | "hi" | "kn";
+export type Language = "en";
 
 type Preferences = {
   textSize: TextSize;

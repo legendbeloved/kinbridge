@@ -25,9 +25,14 @@ export default function ExamResultsPage({ params }: { params: { id: string } }) 
 
   return (
     <div className="max-w-3xl">
-      <Link href="/admin/exams" className="text-sm text-bridgewater dark:text-bridgewaterDark hover:underline">
-        ← All exams
-      </Link>
+      <div className="flex items-center gap-2">
+        <Link href="/admin/exams" className="text-sm text-bridgewater dark:text-bridgewaterDark hover:underline">
+          ← All exams
+        </Link>
+        <Link href="/admin/timetable" className="text-sm text-ember dark:text-emberDark hover:underline">
+          View timetable
+        </Link>
+      </div>
       <h1 className="font-display font-semibold text-2xl mt-4 mb-1">{exam?.name ?? "Exam"}</h1>
       <p className="text-ink/60 dark:text-mist/60 mb-6">Enter marks out of 100 for each subject.</p>
 
