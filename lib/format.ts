@@ -3,7 +3,7 @@ import type { Language } from "@/lib/preferences";
 // Locale-aware formatting, the single place these are decided.
 // Dates, money and percentages follow the active language so the
 // language switch changes more than the labels.
-const LOCALE: Record<Language, string> = { en: "en-IN", hi: "hi-IN", kn: "kn-IN" };
+const LOCALE: Record<Language, string> = { en: "en-IN" };
 
 export function formatCurrency(amount: number, language: Language = "en"): string {
   return new Intl.NumberFormat(LOCALE[language], {

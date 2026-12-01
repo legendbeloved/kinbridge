@@ -9,7 +9,7 @@ export function PreferencesApplier() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("text-large", textSize === "large");
-    document.documentElement.lang = language === "hi" ? "hi" : language === "kn" ? "kn" : "en";
+    document.documentElement.lang = "en";
   }, [textSize, language]);
 
   return null;

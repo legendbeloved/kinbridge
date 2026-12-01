@@ -16,7 +16,7 @@ type Preferences = {
   setReduceMotion: (on: boolean) => void;
 };
 
-const order: Language[] = ["en", "hi", "kn"];
+const order: Language[] = ["en"];
 
 // Fault-tolerant: try to parse stored state, fallback to defaults on error
 function loadPersistedState() {
