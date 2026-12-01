@@ -1,69 +1,50 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState } from "react";
 import { Button } from "@/components/Button";
 import { demoTransportRoutes } from "@/lib/demo-data";
 
 export default function TransportPage() {
   const [routes, setRoutes] = useState(demoTransportRoutes);
-  const [showForm, setShowForm] = useState(false);
-
-  function handleAdd(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const routeName = String(form.get("routeName") || "").trim();
-    if (!routeName) return;
-    setRoutes((prev) => [
-      ...prev,
-      {
-        id: crypto.randomUUID(),
-        routeName,
-        vehicleNumber: String(form.get("vehicleNumber") || "").trim(),
-        driverName: String(form.get("driverName") || "").trim(),
-        capacity: Number(form.get("capacity")) || 40,
-        ridersCount: 0,
-      },
-    ]);
-    setShowForm(false);
-  }
-
   return (
-    <div className="max-w-2xl">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="font-display font-semibold text-2xl">Transport</h1>
-        <Button onClick={() => setShowForm((v) => !v)} variant={showForm ? "secondary" : "primary"}>
-          {showForm ? "Cancel" : "Add route"}
-        </Button>
+    <div className="p-6 sm:p-8 max-w-2xl">
+      <h1 className="font-display font-semibold text-2xl">Transport</h1>
+      <p className="text-sm text-ink/60 dark:text-mist/60 mb-6">
+        Manage transport routes
+      </p>
+      <div className="glass-panel rounded-lg p-4 mb-6 divide-y divide-ink/10 dark:divide-mist/10">
+        <div className="flex gap-3">
+          <input
+            placeholder="Route name"
+            className="flex-1 h-12 px-4 rounded-lg border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold"
+          />
+          <Button>Add route</Button>
+        </div>
       </div>
-
-      {showForm && (
-        <form onSubmit={handleAdd} className="glass-panel p-5 mb-6 space-y-3">
-          <input name="routeName" placeholder="Route name, e.g. Route 3 — Koramangala" className="w-full h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <input name="vehicleNumber" placeholder="Vehicle number" className="h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
-            <input name="driverName" placeholder="Driver name" className="h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
-            <input name="capacity" type="number" placeholder="Capacity" className="h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
-          </div>
-          <Button type="submit" size="sm">Save</Button>
-        </form>
-      )}
-
-      <div className="space-y-3">
-        {routes.map((r) => (
-          <div key={r.id} className="glass-panel p-4">
-            <div className="flex items-center justify-between mb-2">
-              <p className="font-medium text-sm">{r.routeName}</p>
-              <span className="text-xs font-mono text-ink/50 dark:text-mist/50">{r.vehicleNumber}</span>
-            </div>
-            <div className="flex items-center justify-between text-xs text-ink/60 dark:text-mist/60">
-              <span>Driver: {r.driverName}</span>
-              <span>{r.ridersCount} / {r.capacity} seats</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-ink/5 dark:bg-mist/10 overflow-hidden mt-2">
-              <div className="h-full bg-bridgewater rounded-full" style={{ width: `${(r.ridersCount / r.capacity) * 100}%` }} />
-            </div>
-          </div>
-        ))}
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs text-ink/50 dark:text-mist/50 border-b border-ink/10 dark:border-mist/10">
+              <th className="font-medium p-3">Route</th>
+              <th className="font-medium p-3">Vehicle</th>
+              <th className="font-medium p-3">Driver</th>
+              <th className="font-medium p-3">Seats</th>
+            </tr>
+          </thead>
+          <tbody>
+            {routes.map((r) => (
+              <tr
+                key={r.id}
+                className="border-b border-ink/10 dark:border-mist/10 last:border-0 transition-colors hover:bg-ink/5 dark:hover:bg-mist/10"
+              >
+                <td className="p-3">{r.routeName}</td>
+                <td className="p-3">{r.vehicleNumber}</td>
+                <td className="p-3">{r.driverName}</td>
+                <td className="p-3">{r.capacity} seats</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

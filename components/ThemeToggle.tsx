@@ -43,7 +43,7 @@ export function ThemeToggle() {
     >
       {/* Sliding active pill */}
       <div
-        className="absolute inset-0 rounded-md bg-white dark:bg-ink shadow-sm border border-ink/8 dark:border-mist/10 transition-all duration-200 ease-in-out"
+        className="absolute inset-0 rounded-md bg-marigold dark:bg-ink shadow-sm border border-ink/8 dark:border-mist/10 transition-all duration-200 ease-in-out"
         style={{
           width: "100%",
           left: 0,

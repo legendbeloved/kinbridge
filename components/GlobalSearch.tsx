@@ -363,7 +363,7 @@ export function GlobalSearch() {
         </svg>
         <span className="hidden sm:inline">Search</span>
         <kbd className="hidden sm:inline-flex ml-auto text-xs bg-ink/10 dark:bg-mist/10 px-1.5 py-0.5 rounded">
-          âŒ˜K
+          Ctrl+K
         </kbd>
       </button>
     );

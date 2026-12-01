@@ -10,13 +10,13 @@ interface Shortcut {
 }
 
 const shortcuts: Shortcut[] = [
-  { key: "⌘K", description: "Open global search", category: "Navigation" },
-  { key: "⌘Shift+D", description: "Toggle dark mode", category: "Appearance" },
-  { key: "⌘/", description: "Show keyboard shortcuts", category: "Help" },
-  { key: "ESC", description: "Close modal/dropdown", category: "General" },
-  { key: "⌘B", description: "Navigate to dashboard", category: "Navigation" },
-  { key: "⌘S", description: "Save current form", category: "Actions" },
-  { key: "⌘N", description: "Create new item", category: "Actions" },
+  { key: "Ctrl+K", description: "Open global search", category: "Navigation" },
+  { key: "Ctrl+Shift+D", description: "Toggle dark mode", category: "Appearance" },
+  { key: "Ctrl+/", description: "Show keyboard shortcuts", category: "Help" },
+  { key: "Esc", description: "Close modal/dropdown", category: "General" },
+  { key: "Ctrl+B", description: "Navigate to dashboard", category: "Navigation" },
+  { key: "Ctrl+S", description: "Save current form", category: "Actions" },
+  { key: "Ctrl+N", description: "Create new item", category: "Actions" },
 ];
 
 function dashboardHome(pathname: string): string | null {
@@ -54,7 +54,7 @@ function ShortcutDialog({ onClose }: { onClose: () => void }) {
             </svg>
           </button>
         </div>
-        <div className="p-6 max-h-96 overflow-y-auto">
+        <div className="p-6 max-h-[calc(100vh-160px)] overflow-y-auto">
           {categories.map((category) => (
             <div key={category} className="mb-6 last:mb-0">
               <h3 className="text-sm font-medium text-ink/60 dark:text-mist/60 mb-3">{category}</h3>
@@ -88,7 +88,7 @@ export function KeyboardShortcutsButton() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const mod = e.metaKey || e.ctrlKey;
+      const mod = e.ctrlKey;
       if (mod && e.key === "/") {
         e.preventDefault();
         setIsOpen((prev) => !prev);

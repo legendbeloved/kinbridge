@@ -302,13 +302,15 @@ export function DashboardShell({
           {headerExtra && <div className="sm:hidden w-full">{headerExtra}</div>}
         </header>
 
-        <main id="main-content" className="flex-1 p-4 sm:p-6 lg:p-8 pb-28 lg:pb-10 max-w-5xl w-full min-w-0">
+        <main id="main-content" className="flex-1 pt-4 sm:pt-6 lg:pt-8 pb-28 lg:pb-10 max-w-5xl w-full min-w-0">
           {children}
         </main>
       </div>
 
       {/* Mobile bottom nav */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-ink/8 dark:border-mist/8 bg-mist/97 dark:bg-ink/97 backdrop-blur-glass grid grid-cols-5 pb-[env(safe-area-inset-bottom)]" aria-label="Mobile navigation">
+        {/* Ensure mobile nav stays above main content */}
+        <div className="pointer-events-none"></div>
         {mobile.slice(0, 4).map((item) => {
           const active = isActive(pathname, item);
           return (
