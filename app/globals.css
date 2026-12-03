@@ -73,7 +73,7 @@
   }
 
   .glass-panel {
-    @apply relative backdrop-blur-glass dark:backdrop-blur-glassDark bg-white/70 dark:bg-white/10 border border-white/40 dark:border-white/10 shadow-glass dark:shadow-glassDark rounded-xl;
+    @apply relative backdrop-blur-glass dark:backdrop-blur-glassDark bg-ink/5 dark:bg-mist/5 border border-ink/10 dark:border-mist/10 shadow-glass dark:shadow-glassDark rounded-xl;
   }
 
   /* Convenience aliases */
@@ -90,7 +90,7 @@
   }
 
   .input {
-    @apply h-11 px-3 rounded-lg border border-ink/15 dark:border-mist/15 bg-white/60 dark:bg-white/5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-marigold/40 transition-shadow duration-150;
+    @apply h-11 px-3 rounded-lg border border-ink/15 dark:border-mist/15 bg-ink/5 dark:bg-mist/5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-marigold/40 transition-shadow duration-150;
   }
 
   /* Left accent bar for cards */
