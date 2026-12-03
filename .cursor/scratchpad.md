@@ -22,6 +22,7 @@ Kinbridge is a multi-tenant school-management SaaS and public school website. It
 - [x] Executor: installed declared npm dependencies and started the Next.js development server at http://127.0.0.1:3000.
 - [x] Repair pass (9 Nov 2026): fixed the defects below. `npx tsc --noEmit` is clean. Checked in the browser: wrong-portal login, admin login, dark mode class, shortcuts dialog, admin search to a student record, public search hiding student records, unknown student 404, and document verification for `f6e5d4c3b2a1`.
 - [x] Responsive & dark-mode polish pass (4 Dec 2026): mobile-first spacing, table overflow and brand-token fixes across 54 tracked files; typechecked, built (122/122) and browser-verified (48 checks). Details below.
+- [x] Demo-asset & favicon fix (4 Dec 2026): generated the 21 referenced demo images and declared the root favicon; all 404s cleared. Details below.
 
 ### Responsive & dark-mode polish pass (4 Dec 2026)
 
@@ -37,7 +38,18 @@ Kinbridge is a multi-tenant school-management SaaS and public school website. It
   - `npx next build`: 122/122 pages.
   - Browser (system Chrome via `playwright-core`, no Chromium download): 16 routes × 3 viewports (375/768/1280) = 48 checks; all HTTP 200, zero horizontal overflow, no page errors.
   - Extended browser pass over authenticated screens (same 3 viewports): admin (`home`, `students`, `fees`, `timetable`, `analytics`, `library`), teacher (`home`, `attendance`, `timetable`, `assistant`), student (`home`, `tests`, `results`), parent (`home`, `assistant`), super-admin (`health`, `reports`, `roles`, `schools`, `users`), plus `/styleguide` and a 404 route = 66 checks. Every role login landed on its own dashboard; zero overflow, zero page errors.
-- Observations (pre-existing, not regressions): `/icon-192.png` and `/icon-512.png` (referenced by `public/manifest.json`) and the 8 `/images/faculty/*.jpg` photos do not exist, producing 404 console entries on home and faculty. `FacultyCard` already falls back to `Avatar` when `image` is absent.
+- Observations (pre-existing, not regressions): `/icon-192.png` and `/icon-512.png` (referenced by `public/manifest.json`) and the 8 `/images/faculty/*.jpg` photos did not exist, producing 404 console entries on home and faculty. `FacultyCard` already falls back to `Avatar` when `image` is absent.
+
+### Demo-asset & favicon fix (4 Dec 2026)
+
+- Scope: generated the static assets referenced by demo data and the manifest, and gave the app a real favicon.
+- Fixes:
+  - Created brand-colored placeholder images so demo data stays intact: `public/icon-192.png`, `public/icon-512.png`; 8 `public/images/faculty/*.jpg` (kavitha, rohan, fatima, arjun, priya, suresh, meera, daniel); 11 `public/images/avatars/*` (`student1–5.jpg`, `teacher1–5.jpg`, `default-student.png`).
+  - The browser was requesting `/favicon.ico` (404) because the app declared no icon. Added an `icons` entry to the root metadata (`app/layout.tsx`) pointing at the generated `/icon-192.png` and `/icon-512.png`, which stops the implicit favicon request.
+- Verification:
+  - `npx tsc --noEmit`: clean; `npx next build`: 122/122.
+  - Headless capture of the mobile home load: `BAD=[]`, `CONSOLE_ERRS=[]`, and `/icon-192.png` requested with 200.
+  - Re-ran the focused 18-check matrix (public + student/teacher profile × 3 viewports): `ROWS=18 PROBLEMS=0 ROUTES_WITH_404=0`.
 
 ### Fixes
 
@@ -61,3 +73,4 @@ Kinbridge is a multi-tenant school-management SaaS and public school website. It
 - Widening a shared shell's `<main>` padding silently double-pads every page that also self-pads; when centralizing layout spacing, grep the routes for their own padding first.
 - Misspelled brand-token classes (`bridgeware`, `bridgewareDark`) fail silently and drop styling; grep for the misspelling after any brand rename.
 - Chrome can be driven headlessly in this sandbox with `playwright-core` and `channel: 'chrome'` — no Chromium download required. The sandbox may reject Chrome's own cache writes and exit non-zero, but the results printed before exit are still valid.
+- A "Failed to load resource: 404" console entry with no matching ≥400 response in the network log is the browser's implicit `/favicon.ico` request; declaring `metadata.icons` (or an `app/icon.*` file) stops it. `next start` snapshots `public/` and metadata at build time, so any icon change needs a rebuild before it takes effect.

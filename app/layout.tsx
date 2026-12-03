@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   title: "Kinbridge — Kin, kept in the loop.",
   description:
     "The bridge between school and home. Verified records, real-time communication, one login per role.",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icon-192.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

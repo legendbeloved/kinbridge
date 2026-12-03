@@ -130,5 +130,20 @@ next start -p 8081
 - Extended browser pass over authenticated screens (same 3 viewports): admin, teacher, student, parent and super-admin dashboards (`health`, `reports`, `roles`, `schools`, `users`) plus `/styleguide` and a 404 route = **66 checks — zero overflow, zero JS errors**; every role login landed on its own dashboard.
 
 ### Known non-regressions
-- `/icon-192.png`, `/icon-512.png` (from `public/manifest.json`) and the 8 `/images/faculty/*.jpg` photos are missing assets → 404 console entries on home and faculty. Pre-existing; `FacultyCard` already falls back to `Avatar`.
 - `build_output.txt` and `tsconfig.tsbuildinfo` are local build artifacts and are not part of the source change.
+
+---
+
+## 🖼️ Demo-Asset & Favicon Fix (4 Dec 2026)
+
+### Scope
+Generate the static assets referenced by demo data and the manifest, and declare a real favicon, so the browser audit renders with no 404s.
+
+### Fixes
+- **Demo images generated** at the exact referenced paths (brand-colored placeholders, demo data untouched): `public/icon-192.png`, `public/icon-512.png`; 8 `public/images/faculty/*.jpg`; 11 `public/images/avatars/*` (`student1–5.jpg`, `teacher1–5.jpg`, `default-student.png`).
+- **Favicon declared** — root `metadata.icons` (`app/layout.tsx`) now points at `/icon-192.png` and `/icon-512.png`; this removes the browser's implicit `/favicon.ico` 404.
+
+### Verification
+- `npx tsc --noEmit`: clean; `npx next build`: **122/122**.
+- Headless mobile-home capture: no failed responses, no console errors, `/icon-192.png` → 200.
+- Focused matrix (public + student/teacher profile × 3 viewports): **18 checks — zero overflow, zero JS errors, zero 404s**.
