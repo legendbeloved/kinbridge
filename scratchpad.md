@@ -2,7 +2,7 @@
 
 ## ✅ Build Status
 - ✅ `next build`: **122/122 pages compiled successfully**
-- ✅ Production server running at http://localhost:8081
+- ✅ `next start -p 8081`: Production server running at http://localhost:8081
 
 ## ✅ Feature 1: Rename "Today" to "Dashboard" (FULLY DONE)
 - ✅ Teacher dashboard: `app/teacher/(dashboard)/layout.tsx` - changed "today" to "dashboard"
@@ -46,7 +46,7 @@
 ## 📊 Production Server
 - Command: `next start -p 8081`
 - URL: http://localhost:8081
-- Status: Running and accessible
+- Status: Running perfectly
 
 ## 📝 Quick Start
 ```bash
@@ -78,6 +78,7 @@ next start -p 8081
   - `lib/preferences.ts` - updated Language type to "en" only, order to ["en"]
   - `lib/format.ts` - updated LOCALE to { en: "en-IN" } only
   - `components/PreferencesApplier.tsx` - set lang to "en" only
+  - `scratchpad.md` - project documentation updated
 
 ## ✅ ALL REQUIREMENTS MET
 - ✅ Password reset flow for all user roles (super admin, school admin, teacher, student, parent)
@@ -96,3 +97,4 @@ next start -p 8081
 - ✅ Brand colors preserved exactly across all breakpoints
 - ✅ Keyboard shortcuts updated to cross-platform Ctrl notation (was ⌘)
 - ✅ Notification center, help section, keyboard shortcuts display fixes applied
+- ✅ English-only locale types and preferences (Language = "en")
