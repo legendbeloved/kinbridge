@@ -36,6 +36,7 @@ Kinbridge is a multi-tenant school-management SaaS and public school website. It
   - `npx tsc --noEmit`: clean (exit 0).
   - `npx next build`: 122/122 pages.
   - Browser (system Chrome via `playwright-core`, no Chromium download): 16 routes × 3 viewports (375/768/1280) = 48 checks; all HTTP 200, zero horizontal overflow, no page errors.
+  - Extended browser pass over authenticated screens (same 3 viewports): admin (`home`, `students`, `fees`, `timetable`, `analytics`, `library`), teacher (`home`, `attendance`, `timetable`, `assistant`), student (`home`, `tests`, `results`), parent (`home`, `assistant`), super-admin (`health`, `reports`, `roles`, `schools`, `users`), plus `/styleguide` and a 404 route = 66 checks. Every role login landed on its own dashboard; zero overflow, zero page errors.
 - Observations (pre-existing, not regressions): `/icon-192.png` and `/icon-512.png` (referenced by `public/manifest.json`) and the 8 `/images/faculty/*.jpg` photos do not exist, producing 404 console entries on home and faculty. `FacultyCard` already falls back to `Avatar` when `image` is absent.
 
 ### Fixes
