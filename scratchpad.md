@@ -43,6 +43,14 @@
   - `app/admin/(auth)/login/page.tsx`
   - `app/super-admin/(auth)/login/page.tsx`
 
+## 📊 Light & Dark Mode Fixes
+- ✅ Fixed `.glass-panel` background in `app/globals.css`:
+  - Changed from `bg-white/70 dark:bg-white/10` to `bg-ink/5 dark:bg-mist/5`
+  - Uses semantic design system tokens for proper contrast in both modes
+- ✅ Fixed `.input` background in `app/globals.css`:
+  - Changed from `bg-white/60 dark:bg-white/5` to `bg-ink/5 dark:bg-mist/5`
+  - Ensures text visibility with `text-ink`/`text-mist` colors in light/dark mode
+
 ## 📊 Production Server
 - Command: `next start -p 8081`
 - URL: http://localhost:8081
@@ -78,6 +86,7 @@ next start -p 8081
   - `lib/preferences.ts` - updated Language type to "en" only, order to ["en"]
   - `lib/format.ts` - updated LOCALE to { en: "en-IN" } only
   - `components/PreferencesApplier.tsx` - set lang to "en" only
+  - `app/globals.css` - fixed glass-panel and input backgrounds for proper light/dark mode text visibility (bg-white → brand-semantic tokens)
   - `scratchpad.md` - project documentation updated
 
 ## ✅ ALL REQUIREMENTS MET
@@ -98,3 +107,4 @@ next start -p 8081
 - ✅ Keyboard shortcuts updated to cross-platform Ctrl notation (was ⌘)
 - ✅ Notification center, help section, keyboard shortcuts display fixes applied
 - ✅ English-only locale types and preferences (Language = "en")
+- ✅ Light & dark mode text visibility fixed via semantic background tokens
