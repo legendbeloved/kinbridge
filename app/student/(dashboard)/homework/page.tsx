@@ -18,14 +18,14 @@ export default function StudentHomeworkPage() {
         {relevant.map((h) => {
           const isDone = submitted[h.id];
           return (
-            <li key={h.id} className="glass-panel p-4 flex items-center justify-between">
-              <div>
+            <li key={h.id} className="glass-panel p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="font-medium text-sm">{h.title}</p>
                 <p className="text-xs text-ink/60 dark:text-mist/60">{h.subject} · due {h.dueDate}</p>
               </div>
               <button
                 onClick={() => setSubmitted((prev) => ({ ...prev, [h.id]: !prev[h.id] }))}
-                className={`text-xs px-3 py-1.5 rounded-full font-medium transition-colors ${
+                className={`shrink-0 text-xs px-3 py-2 rounded-full font-medium transition-colors ${
                   isDone
                     ? "bg-sage/20 text-sage dark:text-sageDark"
                     : "bg-ink/5 dark:bg-mist/10 text-ink/60 dark:text-mist/60 hover:bg-marigold/15 hover:text-marigold"

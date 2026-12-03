@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { demoStudents, demoFees } from "@/lib/demo-data";
@@ -40,7 +40,7 @@ export default function FeeDefaultersPage() {
 
   function downloadCSV() {
     const rows = [
-      ["Name", "Class", "Fee Type", "Amount Due (â‚¹)", "Days Overdue"],
+      ["Name", "Class", "Fee Type", "Amount Due (₹)", "Days Overdue"],
       ...filtered.map((d) => [d.name, d.className, d.feeType, d.amountDue, d.daysOverdue]),
     ];
     const csv = rows.map((r) => r.join(",")).join("\n");
@@ -69,10 +69,10 @@ export default function FeeDefaultersPage() {
       </div>
 
       {/* Summary */}
-      <div className="glass-panel p-5 border-l-[3px] border-ember">
+      <div className="glass-panel p-4 sm:p-5 border-l-[3px] border-ember">
         <p className="text-sm text-ink/60 dark:text-mist/60">Total outstanding</p>
         <p className="font-display font-bold text-2xl text-ember mt-1">
-          â‚¹{totalOwed.toLocaleString("en-IN")}
+          ₹{totalOwed.toLocaleString("en-IN")}
           <span className="text-sm font-normal text-ink/50 dark:text-mist/50 ml-2">across {filtered.length} students</span>
         </p>
       </div>
@@ -81,15 +81,15 @@ export default function FeeDefaultersPage() {
       <div className="flex flex-wrap gap-3">
         <input
           type="text"
-          placeholder="Search by nameâ€¦"
+          placeholder="Search by name…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="input max-w-xs"
+          className="input w-full sm:max-w-xs"
         />
         <select
           value={classFilter}
           onChange={(e) => setClassFilter(e.target.value)}
-          className="input max-w-[160px]"
+          className="input w-full sm:max-w-[160px]"
         >
           {classes.map((c) => <option key={c}>{c}</option>)}
         </select>
@@ -114,7 +114,7 @@ export default function FeeDefaultersPage() {
                 <td className="px-4 py-3 font-medium">{d.name}</td>
                 <td className="px-4 py-3 text-ink/60 dark:text-mist/60">{d.className}</td>
                 <td className="px-4 py-3 text-ink/60 dark:text-mist/60">{d.feeType}</td>
-                <td className="px-4 py-3 font-mono font-semibold">â‚¹{(d.amountDue ?? 0).toLocaleString("en-IN")}</td>
+                <td className="px-4 py-3 font-mono font-semibold">₹{(d.amountDue ?? 0).toLocaleString("en-IN")}</td>
                 <td className="px-4 py-3">
                   <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${(d.daysOverdue ?? 0) >= 30 ? "bg-ember/15 text-ember" : (d.daysOverdue ?? 0) >= 14 ? "bg-marigold/15 text-marigold" : "bg-ink/8 dark:bg-mist/8 text-ink/60 dark:text-mist/60"}`}>
                     {(d.daysOverdue ?? 0)}d
@@ -124,9 +124,9 @@ export default function FeeDefaultersPage() {
                   <button
                     onClick={() => sendReminder(d.id, d.name)}
                     disabled={reminded.has(d.id)}
-                    className={`h-8 px-3 rounded-md text-xs font-medium transition-all duration-150 ${reminded.has(d.id) ? "bg-sage/15 text-sage cursor-default" : "bg-bridgewater/10 text-bridgewater dark:text-bridgewaterDark hover:bg-bridgewater/20"}`}
+                    className={`h-8 px-3 rounded-md text-xs font-medium whitespace-nowrap transition-all duration-150 ${reminded.has(d.id) ? "bg-sage/15 text-sage cursor-default" : "bg-bridgewater/10 text-bridgewater dark:text-bridgewaterDark hover:bg-bridgewater/20"}`}
                   >
-                    {reminded.has(d.id) ? "âœ“ Sent" : "Send reminder"}
+                    {reminded.has(d.id) ? "✓ Sent" : "Send reminder"}
                   </button>
                 </td>
               </tr>
@@ -136,8 +136,8 @@ export default function FeeDefaultersPage() {
       </div>
 
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 glass-panel px-4 py-3 text-sm bg-mist dark:bg-ink animate-slide-up flex items-center gap-3">
-          <span className="text-sage">âœ“</span> {toastMsg}
+        <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 left-4 sm:left-auto z-50 glass-panel px-4 py-3 text-sm bg-mist dark:bg-ink animate-slide-up flex items-center gap-3">
+          <span className="text-sage">✓</span> {toastMsg}
         </div>
       )}
     </div>

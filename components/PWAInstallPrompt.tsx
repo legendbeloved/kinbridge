@@ -37,7 +37,7 @@ export function PWAInstallPrompt() {
 
   return (
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-4 animate-slide-up">
-      <div className="glass-panel rounded-xl p-4 shadow-glass border border-bridgewater/20 flex items-center gap-4">
+      <div className="glass-panel rounded-xl p-3.5 sm:p-4 shadow-glass border border-bridgewater/20 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
         <div className="shrink-0 w-10 h-10 rounded-lg bg-bridgewater/10 flex items-center justify-center">
           <svg className="w-5 h-5 text-bridgewater" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />

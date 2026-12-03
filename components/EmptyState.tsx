@@ -40,7 +40,7 @@ export function EmptyState({ title, body, action, variant = "empty" }: EmptyStat
           {action.href ? (
             <Link
               href={action.href}
-              className={`inline-flex h-10 items-center px-4 rounded-md text-sm font-medium ${isError ? "bg-ember text-white" : "bg-bridgeware/10 text-bridgeware"}`}
+              className={`inline-flex h-10 items-center px-4 rounded-md text-sm font-medium ${isError ? "bg-ember text-white" : "bg-bridgewater/10 text-bridgewater dark:text-bridgewaterDark"}`}
             >
               {action.label}
             </Link>
@@ -48,7 +48,7 @@ export function EmptyState({ title, body, action, variant = "empty" }: EmptyStat
             <button
               type="button"
               onClick={action.onClick}
-              className={`h-10 px-4 rounded-md text-sm font-medium ${isError ? "bg-ember text-white" : "bg-bridgeware/10 text-bridgeware"}`}
+              className={`h-10 px-4 rounded-md text-sm font-medium ${isError ? "bg-ember text-white" : "bg-bridgewater/10 text-bridgewater dark:text-bridgewaterDark"}`}
             >
               {action.label}
             </button>

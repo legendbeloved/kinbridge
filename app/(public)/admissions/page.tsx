@@ -56,7 +56,7 @@ export default function AdmissionsPage() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-lg px-6 py-16">
+      <div className="mx-auto max-w-lg px-4 sm:px-6 py-10 sm:py-16">
         <div className="flex justify-center mb-6">
           <GlassSeal size={88} label="Application received" />
         </div>
@@ -83,7 +83,7 @@ export default function AdmissionsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg px-6 py-16">
+    <div className="mx-auto max-w-lg px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-3xl mb-2">Start an admission</h1>
       <p className="text-ink/70 dark:text-mist/70 mb-10">
         A few details to get your child on the school&apos;s list. The office will follow up for

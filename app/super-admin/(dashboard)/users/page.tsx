@@ -25,7 +25,7 @@ export default function UsersPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="font-display font-semibold text-2xl">Users</h1>
         <select
           value={roleFilter}
@@ -39,7 +39,7 @@ export default function UsersPage() {
         </select>
       </div>
 
-      <div className="glass-panel overflow-hidden">
+      <div className="glass-panel overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-xs text-ink/50 dark:text-mist/50 border-b border-ink/10 dark:border-mist/10">

@@ -29,7 +29,7 @@ export default function AdminCalendarPage() {
   ];
 
   return (
-    <div className="p-6 sm:p-8 max-w-2xl">
+    <div className="max-w-2xl">
       <h1 className="font-display font-semibold text-2xl mb-2">
         School calendar
       </h1>

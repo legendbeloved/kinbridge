@@ -15,7 +15,7 @@ export default function StudentProgressPage() {
         Across the {teacher.sectionsTeaching.length} sections you teach.
       </p>
 
-      <div className="glass-panel overflow-hidden">
+      <div className="glass-panel overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-xs text-ink/50 dark:text-mist/50 border-b border-ink/10 dark:border-mist/10">

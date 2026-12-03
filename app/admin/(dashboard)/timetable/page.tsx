@@ -7,12 +7,16 @@ import { demoTimetable } from "@/lib/demo-data";
 export default function AdminTimetablePage() {
   const slots = demoTimetable;
   return (
-    <div className="p-6 sm:p-8 max-w-2xl">
-      <h1 className="font-display font-semibold text-2xl">Timetable</h1>
-      <p className="text-sm text-ink/60 dark:text-mist/60 mb-6">
-        View class schedule and slots
-      </p>
-      <Button>Add Slot</Button>
+    <div className="max-w-3xl space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="font-display font-semibold text-2xl">Timetable</h1>
+          <p className="text-sm text-ink/60 dark:text-mist/60 mt-1">
+            View class schedule and slots
+          </p>
+        </div>
+        <Button>Add Slot</Button>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {slots.map((s) => (
           <div key={s.id} className="glass-panel rounded-md p-3">

@@ -21,7 +21,7 @@ function StatusLookup() {
   const stepIndex = application ? ADMISSION_STEPS.findIndex((step) => step.id === application.step) : -1;
 
   return (
-    <div className="mx-auto max-w-lg px-6 py-16">
+    <div className="mx-auto max-w-lg px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-3xl mb-2">Admission status</h1>
       <p className="text-ink/70 dark:text-mist/70 mb-6">Enter the application number from your confirmation.</p>
       <form onSubmit={onSubmit} className="flex gap-3 mb-8">

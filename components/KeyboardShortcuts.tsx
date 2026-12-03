@@ -42,7 +42,7 @@ function ShortcutDialog({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={onClose} />
       <div className="relative w-full max-w-lg bg-mist dark:bg-ink rounded-lg shadow-glass border border-ink/10 dark:border-mist/10 overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-ink/10 dark:border-mist/10">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-ink/10 dark:border-mist/10">
           <h2 className="text-lg font-display font-medium">Keyboard Shortcuts</h2>
           <button
             onClick={onClose}
@@ -54,7 +54,7 @@ function ShortcutDialog({ onClose }: { onClose: () => void }) {
             </svg>
           </button>
         </div>
-        <div className="p-6 max-h-[calc(100vh-160px)] overflow-y-auto">
+        <div className="p-4 sm:p-6 max-h-[calc(100vh-160px)] overflow-y-auto">
           {categories.map((category) => (
             <div key={category} className="mb-6 last:mb-0">
               <h3 className="text-sm font-medium text-ink/60 dark:text-mist/60 mb-3">{category}</h3>
@@ -62,9 +62,9 @@ function ShortcutDialog({ onClose }: { onClose: () => void }) {
                 {shortcuts
                   .filter((s) => s.category === category)
                   .map((shortcut) => (
-                    <div key={shortcut.key} className="flex items-center justify-between">
+                    <div key={shortcut.key} className="flex items-center justify-between gap-3">
                       <span className="text-sm text-ink dark:text-mist">{shortcut.description}</span>
-                      <kbd className="text-xs bg-ink/10 dark:bg-mist/10 px-2 py-1 rounded font-mono">
+                      <kbd className="shrink-0 text-xs bg-ink/10 dark:bg-mist/10 px-2 py-1 rounded font-mono">
                         {shortcut.key}
                       </kbd>
                     </div>
@@ -127,7 +127,7 @@ export function KeyboardShortcutsButton() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="p-2 rounded-md hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors text-ink/60 dark:text-mist/60"
+        className="h-10 w-10 shrink-0 inline-flex items-center justify-center rounded-md hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors text-ink/60 dark:text-mist/60"
         title="Keyboard shortcuts (⌘/)"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

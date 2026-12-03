@@ -16,7 +16,7 @@ const facilities = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-4xl leading-tight mb-4">
         Twenty years of getting the fundamentals right.
       </h1>

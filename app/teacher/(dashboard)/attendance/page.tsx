@@ -86,7 +86,7 @@ export default function TeacherAttendancePage() {
     <div className="max-w-2xl">
       <h1 className="font-display font-semibold text-2xl mb-6">Attendance</h1>
 
-      <div className="flex gap-3 mb-6">
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <select
           value={section}
           onChange={(e) => { setSection(e.target.value); setMarks({}); setSaved(false); setInsight(null); }}
@@ -148,7 +148,7 @@ export default function TeacherAttendancePage() {
       {saved && <p className="mt-3 text-sm text-sage dark:text-sageDark">Saved for {section} on {date}.</p>}
 
       <div className="mt-8">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <h2 className="font-display font-medium text-lg">AI attendance insight</h2>
           <Button size="sm" variant="secondary" onClick={handleInsight} loading={loadingInsight} disabled={roster.length === 0}>
             {insight ? "Refresh" : "Analyze"}

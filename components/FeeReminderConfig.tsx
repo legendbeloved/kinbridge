@@ -37,8 +37,8 @@ export function FeeReminderConfig() {
   };
 
   return (
-    <div className="glass-panel rounded-xl p-6 space-y-5">
-      <div className="flex items-center justify-between">
+    <div className="glass-panel rounded-xl p-4 sm:p-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-display font-semibold text-base">Fee Reminder Schedule</h3>
           <p className="text-xs text-ink/50 dark:text-mist/50 mt-0.5">
@@ -47,7 +47,7 @@ export function FeeReminderConfig() {
         </div>
         <button
           onClick={handleSave}
-          className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
+          className={`px-4 py-2 rounded-md text-sm font-medium shrink-0 transition-colors ${
             saved
               ? "bg-sage/15 text-sage"
               : "bg-bridgewater text-white hover:bg-bridgewater/90"
@@ -58,26 +58,26 @@ export function FeeReminderConfig() {
       </div>
 
       {/* Timeline */}
-      <div className="relative pl-6 space-y-4">
+      <div className="relative pl-5 sm:pl-6 space-y-4">
         <div className="absolute left-2 top-2 bottom-2 w-px bg-ink/10 dark:bg-mist/10" />
         {triggers.map((t) => (
           <div key={t.id} className="relative">
             <div
-              className={`absolute -left-4 top-2 w-3 h-3 rounded-full border-2 transition-colors ${
+              className={`absolute -left-[18px] sm:-left-[22px] top-2 w-3 h-3 rounded-full border-2 transition-colors ${
                 t.enabled
                   ? "bg-bridgewater border-bridgewater"
                   : "bg-mist dark:bg-ink border-ink/20 dark:border-mist/20"
               }`}
             />
             <div
-              className={`p-4 rounded-lg border transition-colors ${
+              className={`p-3.5 sm:p-4 rounded-lg border transition-colors ${
                 t.enabled
                   ? "border-bridgewater/20 bg-bridgewater/5"
                   : "border-ink/10 dark:border-mist/10 bg-transparent"
               }`}
             >
-              <div className="flex items-center justify-between mb-3">
-                <div>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <div className="min-w-0">
                   <p className="text-sm font-medium">{t.label}</p>
                   <p className="text-xs text-ink/40 dark:text-mist/40">
                     {t.daysBeforeDue} day{t.daysBeforeDue !== 1 ? "s" : ""} before due date
@@ -86,7 +86,7 @@ export function FeeReminderConfig() {
                 {/* Toggle */}
                 <button
                   onClick={() => toggle(t.id, "enabled")}
-                  className={`w-10 h-5 rounded-full transition-colors relative ${
+                  className={`w-10 h-5 rounded-full shrink-0 transition-colors relative ${
                     t.enabled ? "bg-bridgewater" : "bg-ink/20 dark:bg-mist/20"
                   }`}
                   aria-label={t.enabled ? "Disable" : "Enable"}

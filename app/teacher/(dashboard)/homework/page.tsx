@@ -36,7 +36,7 @@ export default function TeacherHomeworkPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="font-display font-semibold text-2xl">Homework</h1>
         <Button onClick={() => setShowForm((v) => !v)} variant={showForm ? "secondary" : "primary"}>
           {showForm ? "Cancel" : "Assign homework"}
@@ -49,7 +49,7 @@ export default function TeacherHomeworkPage() {
             {teacher.sectionsTeaching.map((s) => <option key={s}>{s}</option>)}
           </select>
           <input name="title" placeholder={`${teacher.subject} — what's the assignment?`} className="w-full h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
-          <div className="flex gap-3 items-end">
+          <div className="flex flex-wrap gap-3 items-end">
             <input name="dueDate" type="date" className="h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
             <Button type="submit" size="sm">Post</Button>
           </div>
@@ -58,7 +58,7 @@ export default function TeacherHomeworkPage() {
 
       <ul className="space-y-3">
         {items.map((h) => (
-          <li key={h.id} className="glass-panel p-4 flex items-center justify-between">
+          <li key={h.id} className="glass-panel p-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-medium text-sm">{h.title}</p>
               <p className="text-xs text-ink/60 dark:text-mist/60">{h.className} · due {h.dueDate}</p>

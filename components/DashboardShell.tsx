@@ -202,10 +202,10 @@ export function DashboardShell({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`px-2 py-2 rounded-lg text-sm min-h-10 flex items-center gap-2.5 transition-all transition-transform duration-150 ease-settle ${
+                      className={`px-2 py-2 rounded-lg text-sm min-h-10 flex items-center gap-2.5 transition-all duration-150 ease-settle ${
                         active
-                          ? "bg-marigold/12 text-ink dark:text-mist font-semibold border-l-[3px] border-marigold pl-[5px]"
-                          : "hover:bg-ink/5 dark:hover:bg-mist/8 text-ink/70 dark:text-mist/70 hover:scale-102"
+                          ? "bg-marigold/15 text-ink dark:text-mist font-semibold border-l-[3px] border-marigold pl-[5px]"
+                          : "hover:bg-ink/5 dark:hover:bg-mist/10 text-ink/70 dark:text-mist/70"
                       }`}
                     >
                       <span className={active ? "text-marigold" : "text-ink/40 dark:text-mist/40"}>
@@ -302,55 +302,72 @@ export function DashboardShell({
           {headerExtra && <div className="sm:hidden w-full">{headerExtra}</div>}
         </header>
 
-        <main id="main-content" className="flex-1 pt-4 sm:pt-6 lg:pt-8 pb-28 lg:pb-10 max-w-5xl w-full min-w-0">
+        <main id="main-content" className="flex-1 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-28 lg:pb-10 max-w-5xl w-full min-w-0">
           {children}
         </main>
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-ink/8 dark:border-mist/8 bg-mist/97 dark:bg-ink/97 backdrop-blur-glass grid grid-cols-5 pb-[env(safe-area-inset-bottom)]" aria-label="Mobile navigation">
-        {/* Ensure mobile nav stays above main content */}
-        <div className="pointer-events-none"></div>
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-ink/10 dark:border-mist/10 bg-mist/95 dark:bg-ink/95 backdrop-blur-glass grid grid-cols-5 pb-[env(safe-area-inset-bottom)]" aria-label="Mobile navigation" data-tour="mobile-nav">
         {mobile.slice(0, 4).map((item) => {
           const active = isActive(pathname, item);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`min-h-14 flex flex-col items-center justify-center gap-1 text-[10px] leading-tight px-1 transition-colors ${
-                active ? "text-marigold" : "text-ink/55 dark:text-mist/55"
+              className={`min-h-14 flex flex-col items-center justify-center gap-1 text-[10px] leading-tight px-1 min-w-0 transition-colors ${
+                active ? "text-marigold font-medium" : "text-ink/55 dark:text-mist/55"
               }`}
             >
               <span className={active ? "text-marigold" : "text-ink/40 dark:text-mist/40"}>
                 <NavIcon label={item.label} />
               </span>
-              {t(language, item.label)}
+              <span className="truncate max-w-full">{t(language, item.label)}</span>
             </Link>
           );
         })}
         <button
           type="button"
           onClick={() => setMoreOpen(true)}
-          className="min-h-14 flex flex-col items-center justify-center gap-1 text-[10px] text-ink/55 dark:text-mist/55"
+          className="min-h-14 flex flex-col items-center justify-center gap-1 text-[10px] leading-tight px-1 text-ink/55 dark:text-mist/55"
         >
           <svg className="w-4 h-4 text-ink/40 dark:text-mist/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          {t(language, "more")}
+          <span className="truncate max-w-full">{t(language, "more")}</span>
         </button>
       </nav>
 
       {/* Mobile "More" sheet */}
       {moreOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-mist dark:bg-ink overflow-y-auto p-5 pb-24 animate-fade-in">
-          <div className="flex items-center justify-between mb-6">
-            <p className="font-display font-semibold text-lg">{t(language, "more")}</p>
-            <button type="button" onClick={() => setMoreOpen(false)} className="text-sm text-ink/60 dark:text-mist/60 hover:text-ink dark:hover:text-mist flex items-center gap-1">
+        <div className="lg:hidden fixed inset-0 z-50 bg-mist dark:bg-ink overflow-y-auto p-4 sm:p-6 pb-24 animate-fade-in">
+          <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Avatar name={personName} size="sm" />
+              <div className="min-w-0">
+                <p className="font-display font-semibold text-base leading-tight truncate">{personName}</p>
+                <p className="text-xs text-ink/50 dark:text-mist/50 leading-tight">{roleLabel}</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => setMoreOpen(false)} className="h-10 px-3 rounded-md text-sm text-ink/60 dark:text-mist/60 hover:text-ink dark:hover:text-mist flex items-center gap-1 shrink-0">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
               Close
             </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 pb-4 mb-5 border-b border-ink/10 dark:border-mist/10">
+            <div className="flex-1 min-w-[160px]">
+              <ThemeToggle />
+            </div>
+            <button
+              type="button"
+              onClick={() => setTextSize(textSize === "large" ? "default" : "large")}
+              className="h-10 text-xs px-3 rounded-md border border-ink/15 dark:border-mist/15 hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors"
+            >
+              {t(language, "largeText")}
+            </button>
+            {tools && <div className="flex items-center gap-1.5" data-tour="tools-mobile">{tools}</div>}
           </div>
           {groups.map((group) => (
             <div key={group.label} className="mb-6">
@@ -388,11 +405,11 @@ export function DashboardShell({
             <p className="text-sm text-ink/65 dark:text-mist/65 mb-6">
               {personName}, you&apos;ll need your credentials to sign back in.
             </p>
-            <div className="flex gap-3">
-              <button type="button" onClick={() => setConfirmLogout(false)} className="h-10 px-4 rounded-lg border border-ink/15 dark:border-mist/15 text-sm hover:bg-ink/5 dark:hover:bg-mist/8 transition-colors">
+            <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-3">
+              <button type="button" onClick={() => setConfirmLogout(false)} className="h-11 px-4 rounded-lg border border-ink/15 dark:border-mist/15 text-sm hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors w-full sm:w-auto">
                 Stay signed in
               </button>
-              <button type="button" onClick={onLogout} className="h-10 px-4 rounded-lg bg-ember text-white text-sm font-semibold hover:bg-ember/90 transition-colors">
+              <button type="button" onClick={onLogout} className="h-11 px-4 rounded-lg bg-ember text-white text-sm font-semibold hover:bg-ember/90 transition-colors w-full sm:w-auto">
                 {t(language, "logout")}
               </button>
             </div>

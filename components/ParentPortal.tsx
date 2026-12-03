@@ -62,19 +62,19 @@ export function ParentPortal({ children, roleLabel, onChildSelect, onLogout }: P
         {/* Top Bar */}
         <header className="mb-6 rounded-lg border-t border-bridgewater/20 border-b-2 bg-mist/95 dark:bg-ink/95 backdrop-blur-glass p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/parent" className="font-display font-semibold text-lg text-ink dark:text-mist">
+            <Link href="/parent" className="font-display font-semibold text-lg text-ink dark:text-mist flex items-center gap-2">
               <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
               </svg>
               kinbridge
             </Link>
           </div>
-          <div className="hidden sm:items-center sm:justify-between">
-            <span className="text-sm text-ink/60 dark:text-mist/60">Parent</span>
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline text-sm text-ink/60 dark:text-mist/60">Parent</span>
             <button
               type="button"
               onClick={onLogout}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-ember dark:text-ember hover:text-ember/90 dark:hover:text-ember/90 transition-colors"
+              className="rounded-md px-3 py-1.5 text-sm font-medium text-ember hover:text-ember/90 transition-colors"
             >
               {roleLabel === "parent" ? "Sign Out" : "Parent Portal"}
             </button>
@@ -109,7 +109,7 @@ export function ParentPortal({ children, roleLabel, onChildSelect, onLogout }: P
                 return (
                   <motion.div
                     key={child.id}
-                    className="glass-panel p-5 rounded-lg border-bridgewater/20 border-b-2 hover:border-bridgeware/30 transition-colors"
+                    className="glass-panel p-5 rounded-lg border-bridgewater/20 border-b-2 hover:border-bridgewater/30 transition-colors"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     aria-label={`Profile for ${child.name}`}
@@ -144,28 +144,28 @@ export function ParentPortal({ children, roleLabel, onChildSelect, onLogout }: P
             <p className="text-sm text-ink/60 dark:text-mist/60 mb-3">
               Stay informed about your child's progress
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <Link
                 href="/parent/attendance"
-                className="col-span-2 sm:col-span-1 rounded-md bg-marigold/10 text-marigold text-sm font-medium hover:bg-marigold/20 transition-colors p-3"
+                className="flex items-center justify-center gap-2 rounded-md bg-marigold/10 text-marigold text-sm font-medium hover:bg-marigold/20 transition-colors p-3"
               >
-                <svg className="w-3.5 h-3.5 shrink-0 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002-2h2a2 2 0 002-2M9 5a2 2 0 00-2-2h-2" />
-                  View Attendance
                 </svg>
+                View Attendance
               </Link>
               <Link
                 href="/parent/fees"
-                className="col-span-2 sm:col-span-1 rounded-md bg-marigold/10 text-marigold text-sm font-medium hover:bg-marigold/20 transition-colors p-3 pt-1"
+                className="flex items-center justify-center gap-2 rounded-md bg-marigold/10 text-marigold text-sm font-medium hover:bg-marigold/20 transition-colors p-3"
               >
-                <svg className="w-3.5 h-3.5 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8v12m-6-4v4m6-4v4m-5.5-.5c.137-.068.237-.125.318-.157l.18-1.31a.54.54 0 01.177-.06l1.45 5.3a.54.54 0 01.063.45l-.31 1.35a.54.54 0 01-.455.1l-.21.085-1.45-5.3a.54.54 0 01-.455-.1l-.31-1.35a.54.54 0 01-.178-.06l.18-1.31m13.5 2.5a.5.5 0 010 .7L16 11.75m0 3.5a.5.5 0 11.5-.5L14 11.75m-5-3.5a.5.5 0 01-.5.5L9 11.75m0 3.5a.5.5 0 11.5.5L7 11.75m7.5 2.5a.5.5 0 010 .7l-1.5 3.85m0-3.5a.5.5 0 11-.5-.5L5.5 8.65m0 3.5a.5.5 0 11.5.5L9 8.25" />
-                  View Fees
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8v12m-6-4v4m6-4v4" />
                 </svg>
+                View Fees
               </Link>
               <Link
                 href="/parent/homework"
-                className="col-span-2 sm:col-span-1 rounded-md bg-bridgeware/10 text-bridgeware text-sm font-medium hover:bg-bridgeware/5 transition-colors p-3"
+                className="flex items-center justify-center gap-2 rounded-md bg-bridgewater/10 text-bridgewater dark:text-bridgewaterDark text-sm font-medium hover:bg-bridgewater/15 transition-colors p-3"
               >
                 View Homework
               </Link>

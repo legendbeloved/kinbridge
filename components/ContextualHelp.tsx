@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -79,7 +79,7 @@ export function ContextualHelp() {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={closeHelp} />
       <div className="relative w-full max-w-2xl bg-mist dark:bg-ink rounded-lg shadow-glass border border-ink/10 dark:border-mist/10 overflow-hidden max-h-[90vh] flex flex-col">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-ink/10 dark:border-mist/10">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-ink/10 dark:border-mist/10">
           <div>
             <h2 className="text-lg font-display font-medium">Help</h2>
             <p className="text-xs text-ink/50 dark:text-mist/50">This page, how-to steps, and the assistant</p>
@@ -91,9 +91,9 @@ export function ContextualHelp() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           {/* Tabs for the three views */}
-          <div className="flex border-b border-ink/10 dark:border-mist/10 mb-6">
+          <div className="flex border-b border-ink/10 dark:border-mist/10 mb-6 overflow-x-auto whitespace-nowrap">
             <button
               key="page"
               type="button"

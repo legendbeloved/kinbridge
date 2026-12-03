@@ -2,7 +2,7 @@ import { demoNotices } from "@/lib/demo-data";
 
 export default function NoticesPage() {
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
+    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-3xl mb-2">Notice board</h1>
       <p className="text-ink/70 dark:text-mist/70 mb-10">
         Every notice posted here also goes out on WhatsApp and email to the families it concerns.

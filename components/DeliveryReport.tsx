@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { demoStudents } from "@/lib/demo-data";
@@ -53,14 +53,14 @@ export function DeliveryReport({ noticeId, onClose }: DeliveryReportProps) {
       <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={onClose} />
       <div className="relative w-full max-w-md bg-mist dark:bg-ink h-full overflow-y-auto shadow-glass border-l border-ink/10 dark:border-mist/10 flex flex-col animate-slide-in-right">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-ink/10 dark:border-mist/10">
-          <div>
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-b border-ink/10 dark:border-mist/10">
+          <div className="min-w-0">
             <h2 className="font-display font-semibold text-lg">Delivery Report</h2>
-            <p className="text-xs text-ink/50 dark:text-mist/50 mt-0.5">{notice.title}</p>
+            <p className="text-xs text-ink/50 dark:text-mist/50 mt-0.5 truncate">{notice.title}</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-md hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors"
+            className="p-2 rounded-md hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors shrink-0"
             aria-label="Close"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,21 +70,21 @@ export function DeliveryReport({ noticeId, onClose }: DeliveryReportProps) {
         </div>
 
         {/* Summary cards */}
-        <div className="grid grid-cols-3 gap-3 px-6 py-4 border-b border-ink/10 dark:border-mist/10">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 px-4 sm:px-6 py-4 border-b border-ink/10 dark:border-mist/10">
           {[
             { label: "Sent", value: notice.recipients, color: "text-bridgewater" },
             { label: "Delivered", value: delivered, color: "text-sage" },
             { label: "Failed", value: failed, color: "text-ember" },
           ].map((card) => (
-            <div key={card.label} className="glass-panel p-3 rounded-lg text-center">
-              <p className={`text-2xl font-semibold font-display ${card.color}`}>{card.value}</p>
+            <div key={card.label} className="glass-panel p-2.5 sm:p-3 rounded-lg text-center">
+              <p className={`text-xl sm:text-2xl font-semibold font-display ${card.color}`}>{card.value}</p>
               <p className="text-xs text-ink/50 dark:text-mist/50 mt-0.5">{card.label}</p>
             </div>
           ))}
         </div>
 
         {/* Table */}
-        <div className="flex-1 px-6 py-4">
+        <div className="flex-1 px-4 sm:px-6 py-4">
           <p className="text-xs font-medium text-ink/40 dark:text-mist/40 uppercase tracking-wide mb-3">
             Per-student status
           </p>
@@ -92,11 +92,11 @@ export function DeliveryReport({ noticeId, onClose }: DeliveryReportProps) {
             {statuses.map((s) => (
               <div
                 key={s.studentId}
-                className="flex items-center justify-between p-3 rounded-lg bg-ink/3 dark:bg-mist/5 border border-ink/5 dark:border-mist/10"
+                className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-ink/5 dark:bg-mist/5 border border-ink/5 dark:border-mist/10"
               >
-                <div>
-                  <p className="text-sm font-medium">{s.name}</p>
-                  <div className="flex items-center gap-3 mt-1">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium truncate">{s.name}</p>
+                  <div className="flex flex-wrap items-center gap-3 mt-1">
                     <span className="flex items-center gap-1 text-xs text-ink/50 dark:text-mist/50">
                       {statusDot(s.whatsapp)} WhatsApp
                     </span>

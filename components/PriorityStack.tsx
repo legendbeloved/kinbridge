@@ -37,12 +37,12 @@ export function PriorityStack({ items, emptyBody }: { items: AttentionItem[]; em
     <section className="mb-6" aria-label="Needs you now">
       <Link
         href={first.href}
-        className="glass-panel p-6 block border border-bridgewater/20 hover:border-bridgewater focus-visible:ring-2 focus-visible:ring-bridgeware focus-visible:ring-offset-2"
+        className="glass-panel p-5 sm:p-6 block border border-bridgewater/20 hover:border-bridgewater focus-visible:ring-2 focus-visible:ring-bridgewater focus-visible:ring-offset-2"
       >
-        <p className="text-[11px] uppercase tracking-wide text-bridgeware font-medium mb-2">Needs you now</p>
+        <p className="text-[11px] uppercase tracking-wide text-bridgewater dark:text-bridgewaterDark font-medium mb-2">Needs you now</p>
         <p className="font-display font-medium text-lg">{first.title}</p>
         <p className="text-sm text-ink/70 dark:text-mist/70 mt-2 mb-4">{first.detail}</p>
-        <span className="inline-flex h-11 items-center px-4 rounded-md bg-bridgeware/10 text-bridgeware text-sm font-medium">
+        <span className="inline-flex h-11 items-center px-4 rounded-md bg-bridgewater/10 text-bridgewater dark:text-bridgewaterDark text-sm font-medium">
           {first.action}
         </span>
       </Link>

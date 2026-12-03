@@ -31,7 +31,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 grid md:grid-cols-2 gap-12">
+    <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16 grid md:grid-cols-2 gap-8 md:gap-12">
       <div>
         <h1 className="font-display font-semibold text-3xl mb-4">Get in touch</h1>
         <p className="text-ink/70 dark:text-mist/70 mb-8">

@@ -51,7 +51,7 @@ export function AdminAnalytics({ onGenerateReport, studentId }: { onGenerateRepo
               attendance: 82,
               failingSubjects: [],
               feeOverdue: true,
-              reason: "Fee overdue (â‚¹4,200) and attendance at 82%"
+              reason: "Fee overdue (₹4,200) and attendance at 82%"
             },
             {
               id: "s3",
@@ -160,15 +160,15 @@ export function AdminAnalytics({ onGenerateReport, studentId }: { onGenerateRepo
         </p>
         <div className="space-y-2 max-h-[20rem] overflow-y-auto">
           {atRiskStudents.map((student) => (
-            <div key={student.id} className="glass-panel p-3 rounded-lg border border-bridgewater/15 dark:border-mist/10">
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <h3 className="font-display font-medium text-bridgewater">{student.name} Â· {student.section}</h3>
-                  <p className="text-xs text-bridgewater/50 dark:text-mist/50">
+            <div key={student.id} className="glass-panel p-3.5 rounded-lg border border-bridgewater/15 dark:border-mist/10">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-display font-medium text-bridgewater dark:text-bridgewaterDark">{student.name} · {student.section}</h3>
+                  <p className="text-xs text-bridgewater/70 dark:text-mist/60">
                     Attendance: {student.attendance}%
                   </p>
                   {student.failingSubjects.length > 0 && (
-                    <p className="text-xs text-bridgewater/50 dark:text-mist/50 mt-1">
+                    <p className="text-xs text-bridgewater/70 dark:text-mist/60 mt-1">
                       Failing: {student.failingSubjects.join(", ")}
                     </p>
                   )}
@@ -178,7 +178,7 @@ export function AdminAnalytics({ onGenerateReport, studentId }: { onGenerateRepo
                     </p>
                   )}
                 </div>
-                <p className="text-xs text-bridgewater/60 dark:text-mist/60 mt-2 line-clamp-2">
+                <p className="text-xs text-bridgewater/70 dark:text-mist/60 sm:max-w-[16rem] sm:text-right">
                   {student.reason}
                 </p>
               </div>
@@ -186,7 +186,7 @@ export function AdminAnalytics({ onGenerateReport, studentId }: { onGenerateRepo
           ))}
         </div>
         {atRiskStudents.length === 0 && (
-          <p className="text-bridgewater/50 dark:text-mist/60">No students need attention at this time.</p>
+          <p className="text-bridgewater/60 dark:text-mist/60">No students need attention at this time.</p>
         )}
       </div>
 
@@ -194,30 +194,30 @@ export function AdminAnalytics({ onGenerateReport, studentId }: { onGenerateRepo
       {chartData.length > 0 && (
         <div>
           <h2 className="font-display text-lg font-medium mb-3">Subject Performance Trends</h2>
-          <p className="text-bridgewater/60 dark:text-mist/60 mb-3">
-            Every chart has a text summary line above it â€” never rely on colored bars alone.
+          <p className="text-sm text-ink/60 dark:text-mist/60 mb-3">
+            Every chart has a text summary line above it — never rely on colored bars alone.
           </p>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {chartData.map((chart, index) => (
-              <div key={index} className="glass-panel p-3 rounded-lg border">
-                <p className="font-medium text-bridgewater mb-1">
+              <div key={index} className="glass-panel p-3.5 rounded-lg border border-ink/10 dark:border-mist/10">
+                <p className="font-medium text-bridgewater dark:text-bridgewaterDark mb-1">
                   {chart.subject} {chart.highlighted ? (
-                    <span className="text-bridgewater">+{chart.term2 - chart.term1}%</span>
+                    <span className="text-sage">+{chart.term2 - chart.term1}%</span>
                   ) : (
                     ""
                   )}
                 </p>
-                <p className="text-xs text-bridgewater/50 dark:text-mist/60">
-                  Term 1: {chart.term1}% Â· Term 2: {chart.term2}%
+                <p className="text-xs text-ink/60 dark:text-mist/60 mb-2">
+                  Term 1: {chart.term1}% · Term 2: {chart.term2}%
                 </p>
-                <div className="h-5 rounded-full bg-bridgewater/10 dark:bg-mist/20 overflow-hidden">
+                <div className="h-4 rounded-full bg-bridgewater/10 dark:bg-mist/20 overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all duration-300 ease-out ${chart.highlighted ? "bg-bridgewater" : "bg-bridgewater/30"}`}
+                    className={`h-full rounded-full transition-all duration-300 ease-out ${chart.highlighted ? "bg-bridgewater" : "bg-bridgewater/40"}`}
                     style={{ width: `${chart.term2}%` }}
                   />
                 </div>
-                <p className="text-xs text-bridgewater/50 dark:text-mist/60 mt-1">
-                  {chart.term2}% â†’ {chart.term1}% {chart.term2 > chart.term1 ? "â†‘" : chart.term2 < chart.term1 ? "â†“" : "â†’"}
+                <p className="text-xs text-ink/60 dark:text-mist/60 mt-1.5">
+                  {chart.term1}% → {chart.term2}% {chart.term2 > chart.term1 ? "↑" : chart.term2 < chart.term1 ? "↓" : "→"}
                 </p>
               </div>
             ))}

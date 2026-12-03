@@ -41,7 +41,7 @@ export default function StudentAssistantPage() {
   }
 
   return (
-    <div className="max-w-lg flex flex-col h-[calc(100vh-4rem)]">
+    <div className="max-w-lg flex flex-col h-[calc(100dvh-11.5rem)] lg:h-[calc(100dvh-5.5rem)]">
       <h1 className="font-display font-semibold text-2xl mb-4 shrink-0">Ask Kinbridge</h1>
 
       <div className="flex-1 overflow-y-auto space-y-3 pr-1">
@@ -81,7 +81,7 @@ export default function StudentAssistantPage() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && send(input)}
           placeholder="Ask about your attendance, fees, homework…"
-          className="flex-1 h-11 px-4 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold"
+          className="flex-1 min-w-0 h-11 px-4 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold"
         />
         <Button onClick={() => send(input)} loading={sending}>Send</Button>
       </div>

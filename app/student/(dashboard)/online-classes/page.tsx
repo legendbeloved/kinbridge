@@ -12,7 +12,7 @@ export default function StudentOnlineClassesPage() {
       <p className="text-ink/60 dark:text-mist/60 mb-8">Join links go live a few minutes before each session.</p>
       <ul className="space-y-3">
         {classes.map((c) => (
-          <li key={c.id} className="glass-panel p-4 flex items-center justify-between">
+          <li key={c.id} className="glass-panel p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-medium text-sm">{c.title}</p>
               <p className="text-xs text-ink/60 dark:text-mist/60">{c.subject} · {c.teacherName}</p>

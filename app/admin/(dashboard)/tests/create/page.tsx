@@ -280,8 +280,8 @@ export default function CreateTestPage() {
 
       {step === 2 && (
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="glass-panel p-6">
-            <div className="flex items-center justify-between mb-4">
+          <div className="glass-panel p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <h2 className="font-display font-medium text-lg">Questions ({questions.length})</h2>
               <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="secondary" size="sm" onClick={() => importBank(formData.subject)}>
@@ -353,7 +353,7 @@ export default function CreateTestPage() {
             ))}
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button type="button" variant="secondary" onClick={() => setStep(1)}>
               Back
             </Button>
@@ -367,7 +367,7 @@ export default function CreateTestPage() {
       {step === 3 && (
         <div className="space-y-6">
           <TestPreviewPanel className="glass-panel p-6" formData={formData} questions={questions} />
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button type="button" variant="secondary" onClick={() => setStep(2)}>
               Back
             </Button>

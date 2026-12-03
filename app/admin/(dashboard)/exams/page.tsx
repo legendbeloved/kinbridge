@@ -29,7 +29,7 @@ export default function ExamsPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="font-display font-semibold text-2xl">Exams</h1>
         <Button onClick={() => setShowForm((v) => !v)} variant={showForm ? "secondary" : "primary"}>
           {showForm ? "Cancel" : "Create exam"}
@@ -49,7 +49,7 @@ export default function ExamsPage() {
 
       <div className="glass-panel divide-y divide-ink/10 dark:divide-mist/10">
         {exams.map((e) => (
-          <div key={e.id} className="flex items-center justify-between p-4">
+          <div key={e.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
               <p className="font-medium text-sm">{e.name}</p>
               <p className="text-xs text-ink/60 dark:text-mist/60">{e.academicYear}</p>

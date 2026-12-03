@@ -108,3 +108,26 @@ next start -p 8081
 - ✅ Notification center, help section, keyboard shortcuts display fixes applied
 - ✅ English-only locale types and preferences (Language = "en")
 - ✅ Light & dark mode text visibility fixed via semantic background tokens
+
+---
+
+## 📱 Responsive & Dark-Mode Polish Pass (4 Dec 2026)
+
+### Scope
+54 tracked files: public pages, all five role dashboards, shared components, `app/globals.css`. Mobile-first spacing with `sm:`/`lg:` breakpoints and `dark:` variants; no behavior changes.
+
+### Fixes
+- **Double-padding regression removed** — `DashboardShell` `<main>` gained `px-4 sm:px-6 lg:px-8`; removed matching self-padding from 10 admin pages (`transport`, `students`, `classes`, `calendar`, `staff`, `attendance`, `inventory`, `payroll`, `library`, `fees`) and `accounts`.
+- **Public-page padding aligned** to `px-4 sm:px-6 py-10 sm:py-16` (`about`, `academics`, `events`, `notices`, `results`, `verify`, `admissions`, `admissions/status`, `get-started`, plus `contact`/`faculty`/`fees`).
+- **Brand-token typos fixed** — `ring-bridgeware` → `ring-bridgewater` (`Button`); `bridgewareDark` → `bridgewaterDark` (`FacultyCard`).
+- **`globals.css`** — `.glass-panel:has(table)` gains `overflow-x: auto` + mobile `min-width` table; `.card` and `.page-title` made responsive.
+- `Button` sizes responsive; super-admin mobile header gained `GlobalSearch` and `ThemeToggle`.
+
+### Verification
+- `npx tsc --noEmit`: clean (exit 0).
+- `npx next build`: **122/122 pages**.
+- Browser (system Chrome via `playwright-core`, no Chromium download): 16 routes × 3 viewports (375/768/1280) = **48 checks — all HTTP 200, zero horizontal overflow, no page errors**.
+
+### Known non-regressions
+- `/icon-192.png`, `/icon-512.png` (from `public/manifest.json`) and the 8 `/images/faculty/*.jpg` photos are missing assets → 404 console entries on home and faculty. Pre-existing; `FacultyCard` already falls back to `Avatar`.
+- `build_output.txt` and `tsconfig.tsbuildinfo` are local build artifacts and are not part of the source change.

@@ -64,25 +64,25 @@ export function NotificationCenter() {
       </button>
       {open && createPortal(
         <div
-          className="fixed z-[80] w-[min(28rem,calc(100vw-2rem))] max-h-[min(32rem,calc(100vh-5rem))] overflow-y-auto glass-panel bg-mist dark:bg-ink p-6 shadow-glass"
-          style={{ top: box.top, right: box.right }}
+          className="fixed z-[80] inset-x-3 sm:inset-x-auto sm:w-[26rem] max-h-[min(32rem,calc(100vh-5rem))] overflow-y-auto glass-panel bg-mist dark:bg-ink p-4 sm:p-6 shadow-glass"
+          style={{ top: box.top, right: typeof window !== "undefined" && window.innerWidth >= 640 ? box.right : undefined }}
         >
-          <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
+          <div className="flex items-center justify-between mb-4 sm:mb-6 flex-wrap gap-3">
             <div>
               <p className="font-medium text-lg">Communication Hub</p>
               <p className="text-sm text-ink/60 dark:text-mist/60">
-                {unread > 0 ? ` ${unread} new` : ""} {visible.length} total notifications
+                {unread > 0 ? ` ${unread} new ·` : ""} {visible.length} total notifications
               </p>
             </div>
-            <button type="button" className="text-xs text-bridgewater dark:text-bridgewaterDark" onClick={markAllNotices}>
+            <button type="button" className="text-xs text-bridgewater dark:text-bridgewaterDark hover:underline" onClick={markAllNotices}>
               Mark all read
             </button>
           </div>
 
-          {/* Left: Type filter rail */}
-          <div className="bg-ink/5 dark:bg-mist/5 rounded-lg p-3 mb-6 flex flex-col gap-2 max-w-xs">
-            <p className="text-xs uppercase tracking-wide text-ink/50 dark:text-mist/50 mb-2">Filter by type</p>
-            <div className="flex gap-2">
+          {/* Type filter rail */}
+          <div className="bg-ink/5 dark:bg-mist/5 rounded-lg p-3 mb-5 flex flex-col gap-2">
+            <p className="text-xs uppercase tracking-wide text-ink/50 dark:text-mist/50 mb-1">Filter by type</p>
+            <div className="flex flex-wrap gap-2">
               <button
                 key="urgent"
                 type="button"
@@ -90,12 +90,12 @@ export function NotificationCenter() {
                 className={`px-3 py-1.5 rounded text-xs font-medium ${
                   selectedFilter === "urgent"
                     ? "bg-ember text-white"
-                    : "border border-ink/20 dark:border-mist/10 text-ink/40 dark:text-mist/40 hover:bg-ember/5 dark:hover:bg-mist/5"
+                    : "border border-ink/20 dark:border-mist/10 text-ink/60 dark:text-mist/60 hover:bg-ember/5 dark:hover:bg-mist/5"
                 }`}
               >
                 Urgent
                 {filteredNotices.filter((n) => n.kind === "urgent").length > 0 && (
-                  <span className="bg-ember/20 text-ember text-xs rounded px-1 py-0.5 ms-1">+{filteredNotices.filter((n) => n.kind === "urgent").length}</span>
+                  <span className="bg-white/20 text-xs rounded px-1 py-0.5 ms-1">+{filteredNotices.filter((n) => n.kind === "urgent").length}</span>
                 )}
               </button>
               <button
@@ -104,13 +104,13 @@ export function NotificationCenter() {
                 onClick={() => setSelectedFilter("info")}
                 className={`px-3 py-1.5 rounded text-xs font-medium ${
                   selectedFilter === "info"
-                    ? "bg-bridgewater text-bridgewater dark:text-bridgewaterDark"
-                    : "border border-ink/20 dark:border-mist/10 text-ink/40 dark:text-mist/40 hover:bg-bridgewater/5 dark:hover:bg-mist/5"
+                    ? "bg-bridgewater text-white"
+                    : "border border-ink/20 dark:border-mist/10 text-ink/60 dark:text-mist/60 hover:bg-bridgewater/5 dark:hover:bg-mist/5"
                 }`}
               >
                 Info
                 {filteredNotices.filter((n) => n.kind === "info").length > 0 && (
-                  <span className="bg-bridgewater/20 text-bridgewater text-xs rounded px-1 py-0.5 ms-1">+{filteredNotices.filter((n) => n.kind === "info").length}</span>
+                  <span className="bg-white/20 text-xs rounded px-1 py-0.5 ms-1">+{filteredNotices.filter((n) => n.kind === "info").length}</span>
                 )}
               </button>
               <button
@@ -119,13 +119,13 @@ export function NotificationCenter() {
                 onClick={() => setSelectedFilter("success")}
                 className={`px-3 py-1.5 rounded text-xs font-medium ${
                   selectedFilter === "success"
-                    ? "bg-sage text-sage dark:text-sageDark"
-                    : "border border-ink/20 dark:border-mist/10 text-ink/40 dark:text-mist/40 hover:bg-sage/5 dark:hover:bg-mist/5"
+                    ? "bg-sage text-white"
+                    : "border border-ink/20 dark:border-mist/10 text-ink/60 dark:text-mist/60 hover:bg-sage/5 dark:hover:bg-mist/5"
                 }`}
               >
                 Success
                 {filteredNotices.filter((n) => n.kind === "success").length > 0 && (
-                  <span className="bg-sage/20 text-sage text-xs rounded px-1 py-0.5 ms-1">+{filteredNotices.filter((n) => n.kind === "success").length}</span>
+                  <span className="bg-white/20 text-xs rounded px-1 py-0.5 ms-1">+{filteredNotices.filter((n) => n.kind === "success").length}</span>
                 )}
               </button>
               <button
@@ -135,12 +135,12 @@ export function NotificationCenter() {
                 className={`px-3 py-1.5 rounded text-xs font-medium ${
                   selectedFilter === "all"
                     ? "bg-marigold text-ink"
-                    : "border border-ink/20 dark:border-mist/10 text-ink/40 dark:text-mist/40 hover:bg-marigold/5 dark:hover:bg-mist/5"
+                    : "border border-ink/20 dark:border-mist/10 text-ink/60 dark:text-mist/60 hover:bg-marigold/5 dark:hover:bg-mist/5"
                 }`}
               >
                 All
                 {unread > 0 && (
-                  <span className="bg-marigold/20 text-marigold text-xs rounded px-1 py-0.5 ms-1">+{unread}</span>
+                  <span className="bg-ink/10 text-xs rounded px-1 py-0.5 ms-1">+{unread}</span>
                 )}
               </button>
             </div>

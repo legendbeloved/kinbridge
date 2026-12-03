@@ -7,7 +7,7 @@ import { demoStudents } from "@/lib/demo-data";
 export default function AttendancePage() {
   const students = demoStudents.slice(0, 10);
   return (
-    <div className="p-6 sm:p-8 max-w-2xl">
+    <div className="max-w-2xl">
       <h1 className="font-display font-semibold text-3xl mb-6">
         Attendance
       </h1>

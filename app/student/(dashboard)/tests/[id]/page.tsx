@@ -261,7 +261,7 @@ export default function TakeTestPage({ params }: { params: { id: string } }) {
           </button>
         </fieldset>
       </div>
-      <div className="fixed bottom-16 lg:bottom-0 inset-x-0 lg:left-64 z-30 border-t border-ink/10 dark:border-mist/10 bg-mist/95 dark:bg-ink/95 backdrop-blur-glass">
+      <div className="fixed bottom-14 lg:bottom-0 inset-x-0 lg:left-60 z-30 border-t border-ink/10 dark:border-mist/10 bg-mist/95 dark:bg-ink/95 backdrop-blur-glass">
         <div className="max-w-2xl mx-auto p-3 flex flex-wrap items-center gap-2">
           <Button type="button" variant="secondary" disabled={index === 0} onClick={() => { setIndex((value) => value - 1); setConfirming(false); }}>
             Back

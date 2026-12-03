@@ -56,7 +56,7 @@ export default function FeesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg px-6 py-16">
+    <div className="mx-auto max-w-lg px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-3xl mb-2">Pay fees online</h1>
       <p className="text-ink/70 dark:text-mist/70 mb-8">
         Enter your child&apos;s admission number and date of birth to look up what&apos;s due —
@@ -124,7 +124,7 @@ export default function FeesPage() {
       )}
 
       {paid && (
-        <div className="glass-panel p-6 flex items-center gap-5">
+        <div className="glass-panel p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
           <GlassSeal size={64} label="Paid" />
           <div>
             <p className="font-display font-medium text-lg mb-1">Payment received.</p>

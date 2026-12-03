@@ -93,17 +93,26 @@ export default function SuperAdminDashboardLayout({ children }: { children: Reac
         </div>
       </aside>
       <div className="lg:hidden sticky top-0 z-30 bg-mist/95 dark:bg-ink/95 backdrop-blur-glass border-b border-ink/10 dark:border-mist/10">
-        <div className="flex items-center justify-between px-4 h-14">
-          <Link href="/super-admin" className="font-display font-medium">kinbridge</Link>
-          <button
-            onClick={() => {
-              logout();
-              router.push("/super-admin/login");
-            }}
-            className="text-sm text-ink/60 dark:text-mist/60"
-          >
-            Log out
-          </button>
+        <div className="flex items-center justify-between gap-2 px-4 h-14">
+          <Link href="/super-admin" className="font-display font-medium shrink-0">kinbridge</Link>
+          <div className="flex items-center gap-2 min-w-0">
+            <GlobalSearch />
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
+            <button
+              onClick={() => {
+                logout();
+                router.push("/super-admin/login");
+              }}
+              className="text-sm text-ink/60 dark:text-mist/60 hover:text-ember px-2 py-1.5 shrink-0"
+            >
+              Log out
+            </button>
+          </div>
+        </div>
+        <div className="sm:hidden px-4 pb-2">
+          <ThemeToggle />
         </div>
         <nav className="flex gap-2 overflow-x-auto px-4 pb-3">
           {navItems.map((item) => {

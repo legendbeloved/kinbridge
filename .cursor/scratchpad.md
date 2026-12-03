@@ -21,6 +21,22 @@ Kinbridge is a multi-tenant school-management SaaS and public school website. It
 - [x] Planner orientation: project purpose and present MVP scope documented.
 - [x] Executor: installed declared npm dependencies and started the Next.js development server at http://127.0.0.1:3000.
 - [x] Repair pass (9 Nov 2026): fixed the defects below. `npx tsc --noEmit` is clean. Checked in the browser: wrong-portal login, admin login, dark mode class, shortcuts dialog, admin search to a student record, public search hiding student records, unknown student 404, and document verification for `f6e5d4c3b2a1`.
+- [x] Responsive & dark-mode polish pass (4 Dec 2026): mobile-first spacing, table overflow and brand-token fixes across 54 tracked files; typechecked, built (122/122) and browser-verified (48 checks). Details below.
+
+### Responsive & dark-mode polish pass (4 Dec 2026)
+
+- Scope: 54 tracked files (public pages, all five role dashboards, shared components, `globals.css`). Mobile-first spacing with `sm:`/`lg:` breakpoints and `dark:` variants; no behavior changes.
+- Fixes:
+  - Removed double horizontal padding from 10 admin dashboard pages (`transport`, `students`, `classes`, `calendar`, `staff`, `attendance`, `inventory`, `payroll`, `library`, `fees`) and `accounts` after `DashboardShell`'s `<main>` gained `px-4 sm:px-6 lg:px-8`.
+  - Aligned 10 public pages (`about`, `academics`, `events`, `notices`, `results`, `verify`, `admissions`, `admissions/status`, `get-started`, `contact`/`faculty`/`fees`) to the `px-4 sm:px-6 py-10 sm:py-16` convention.
+  - Brand-token typo fixes: `ring-bridgeware` → `ring-bridgewater` (`Button`); `bridgewareDark` → `bridgewaterDark` (`FacultyCard`).
+  - `globals.css`: `.glass-panel:has(table)` gains `overflow-x: auto` and a mobile `min-width` table; `.card` and `.page-title` made responsive.
+  - `Button` sizes made responsive; super-admin mobile header gained `GlobalSearch` and `ThemeToggle`.
+- Verification:
+  - `npx tsc --noEmit`: clean (exit 0).
+  - `npx next build`: 122/122 pages.
+  - Browser (system Chrome via `playwright-core`, no Chromium download): 16 routes × 3 viewports (375/768/1280) = 48 checks; all HTTP 200, zero horizontal overflow, no page errors.
+- Observations (pre-existing, not regressions): `/icon-192.png` and `/icon-512.png` (referenced by `public/manifest.json`) and the 8 `/images/faculty/*.jpg` photos do not exist, producing 404 console entries on home and faculty. `FacultyCard` already falls back to `Avatar` when `image` is absent.
 
 ### Fixes
 
@@ -41,3 +57,6 @@ Kinbridge is a multi-tenant school-management SaaS and public school website. It
 - A shared search component that always links to `/admin/...` breaks every role except school admin, including the public site.
 - `login()` returning true for any demo account lets the wrong portal set a session and immediately bounce back to its login page with no error.
 - Mounting the shortcuts dialog in a closed state means the button appears to do nothing.
+- Widening a shared shell's `<main>` padding silently double-pads every page that also self-pads; when centralizing layout spacing, grep the routes for their own padding first.
+- Misspelled brand-token classes (`bridgeware`, `bridgewareDark`) fail silently and drop styling; grep for the misspelling after any brand rename.
+- Chrome can be driven headlessly in this sandbox with `playwright-core` and `channel: 'chrome'` — no Chromium download required. The sandbox may reject Chrome's own cache writes and exit non-zero, but the results printed before exit are still valid.

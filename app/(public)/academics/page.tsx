@@ -28,7 +28,7 @@ const stages = [
 
 export default function AcademicsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-4xl mb-3">Classes we offer</h1>
       <p className="text-ink/70 dark:text-mist/70 mb-12 max-w-xl">
         One continuous CBSE curriculum from Nursery through Grade 12, structured so each stage

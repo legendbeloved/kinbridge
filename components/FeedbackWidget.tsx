@@ -76,8 +76,8 @@ export function FeedbackWidget({ className }: { className?: string }) {
               className="w-full px-3 py-2 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm"
             />
 
-            <div className="flex items-center justify-between gap-3 mt-4">
-              <span className="text-xs text-ink/50 dark:text-mist/50">From {pathname}</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
+              <span className="text-xs text-ink/50 dark:text-mist/50 truncate max-w-full">From {pathname}</span>
               <div className="flex gap-2">
                 <button type="button" onClick={() => setOpen(false)} className="h-11 px-4 rounded-md border border-ink/20 dark:border-mist/20 text-sm">
                   Cancel

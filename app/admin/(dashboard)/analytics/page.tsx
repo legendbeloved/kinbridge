@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { demoStudents, demoFees, demoHomework } from "@/lib/demo-data";
@@ -54,7 +54,7 @@ export default function AnalyticsPage() {
           <h1 className="page-title">Analytics</h1>
           <p className="text-sm text-ink/60 dark:text-mist/60 mt-1">School-wide performance at a glance</p>
         </div>
-        <div className="flex gap-1 p-1 rounded-lg bg-ink/5 dark:bg-mist/8">
+        <div className="flex flex-wrap gap-1 p-1 rounded-lg bg-ink/5 dark:bg-mist/8">
           {DATE_RANGES.map((r) => (
             <button
               key={r}
@@ -72,37 +72,37 @@ export default function AnalyticsPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="glass-panel p-5">
+          <div key={stat.label} className="glass-panel p-4 sm:p-5">
             <p className="section-label">{stat.label}</p>
-            <p className={`font-display font-bold text-3xl mt-2 ${stat.color}`}>{stat.value}</p>
+            <p className={`font-display font-bold text-2xl sm:text-3xl mt-2 ${stat.color}`}>{stat.value}</p>
             <p className="text-xs text-ink/50 dark:text-mist/50 mt-1">{stat.unit}</p>
           </div>
         ))}
       </div>
 
       {/* Attendance by class */}
-      <div className="glass-panel p-6">
+      <div className="glass-panel p-4 sm:p-6">
         <h2 className="font-display font-semibold text-base mb-5">Attendance by Class</h2>
         <div className="space-y-4">
           {CLASS_ATTENDANCE.map((cls) => (
-            <div key={cls.name} className="flex items-center gap-4">
-              <span className="text-sm w-24 shrink-0 text-ink/70 dark:text-mist/70">{cls.name}</span>
+            <div key={cls.name} className="flex items-center gap-3 sm:gap-4">
+              <span className="text-xs sm:text-sm w-20 sm:w-24 shrink-0 text-ink/70 dark:text-mist/70">{cls.name}</span>
               <div className="flex-1 bg-ink/8 dark:bg-mist/8 rounded-full h-2.5">
                 <div
                   className={`h-2.5 rounded-full transition-all duration-500 ${cls.pct >= 90 ? "bg-sage" : cls.pct >= 85 ? "bg-bridgewater" : "bg-ember"}`}
                   style={{ width: `${cls.pct}%` }}
                 />
               </div>
-              <span className="text-sm font-semibold w-10 text-right">{cls.pct}%</span>
+              <span className="text-xs sm:text-sm font-semibold w-10 text-right">{cls.pct}%</span>
             </div>
           ))}
         </div>
       </div>
 
       {/* Subject performance heatmap */}
-      <div className="glass-panel p-6 overflow-x-auto">
+      <div className="glass-panel p-4 sm:p-6 overflow-x-auto">
         <h2 className="font-display font-semibold text-base mb-5">Subject Performance Heatmap</h2>
         <table className="w-full text-sm min-w-[480px]">
           <thead>
@@ -128,9 +128,9 @@ export default function AnalyticsPage() {
             ))}
           </tbody>
         </table>
-        <div className="flex gap-4 mt-4 text-xs text-ink/50 dark:text-mist/50">
+        <div className="flex flex-wrap gap-3 sm:gap-4 mt-4 text-xs text-ink/50 dark:text-mist/50">
           <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-sage/40 inline-block" /> 90+ Excellent</span>
-          <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-marigold/40 inline-block" /> 75â€“89 Good</span>
+          <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-marigold/40 inline-block" /> 75–89 Good</span>
           <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-ember/40 inline-block" /> Below 75</span>
         </div>
       </div>

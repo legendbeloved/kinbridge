@@ -29,13 +29,9 @@
     max-width: 100%;
     height: auto;
   }
-  .glass-panel:has(table) {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
   @media (max-width: 639px) {
     .glass-panel:has(table) table {
-      min-width: 36rem;
+      min-width: 34rem;
     }
     main .flex.justify-between,
     main form.flex {
@@ -76,13 +72,18 @@
     @apply relative backdrop-blur-glass dark:backdrop-blur-glassDark bg-ink/5 dark:bg-mist/5 border border-ink/10 dark:border-mist/10 shadow-glass dark:shadow-glassDark rounded-xl;
   }
 
+  .glass-panel:has(table) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Convenience aliases */
   .card {
-    @apply glass-panel p-6;
+    @apply glass-panel p-4 sm:p-6;
   }
 
   .page-title {
-    @apply font-display font-semibold text-2xl tracking-tight;
+    @apply font-display font-semibold text-xl sm:text-2xl tracking-tight;
   }
 
   .section-label {

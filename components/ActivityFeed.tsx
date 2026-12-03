@@ -84,7 +84,7 @@ export function ActivityFeed({ activities, maxItems = 10 }: ActivityFeedProps) {
           setIsOpen((open) => !open);
           setUnreadCount(0);
         }}
-        className="relative p-2 rounded-md hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors text-ink/60 dark:text-mist/60"
+        className="relative h-10 w-10 shrink-0 inline-flex items-center justify-center rounded-md hover:bg-ink/5 dark:hover:bg-mist/10 transition-colors text-ink/60 dark:text-mist/60"
         aria-label="Activity feed"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

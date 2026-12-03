@@ -34,32 +34,34 @@ const MODES = [
 
 export function ThemeToggle() {
   const { theme, setTheme } = useThemeStore();
+  const activeIndex = Math.max(0, MODES.findIndex((m) => m.id === theme));
 
   return (
     <div
-      className="relative flex items-center rounded-lg bg-ink/8 dark:bg-mist/10 p-1 transition-colors duration-200"
+      className="relative grid grid-cols-3 items-center rounded-lg bg-ink/5 dark:bg-mist/10 p-1 w-full sm:w-auto sm:min-w-[132px] transition-colors duration-200"
       role="group"
       aria-label="Choose theme"
     >
       {/* Sliding active pill */}
       <div
-        className="absolute inset-0 rounded-md bg-marigold dark:bg-ink shadow-sm border border-ink/8 dark:border-mist/10 transition-all duration-200 ease-in-out"
+        className="absolute top-1 bottom-1 left-1 rounded-md bg-marigold dark:bg-ink shadow-sm border border-ink/10 dark:border-mist/15 transition-transform duration-200 ease-out pointer-events-none"
         style={{
-          width: "100%",
-          left: 0,
+          width: "calc((100% - 8px) / 3)",
+          transform: `translateX(${activeIndex * 100}%)`,
         }}
       />
       {MODES.map((mode) => (
         <button
           key={mode.id}
+          type="button"
           onClick={() => setTheme(mode.id)}
           title={mode.label}
           aria-pressed={theme === mode.id}
-          className={`relative z-10 flex items-center justify-center rounded-md transition-colors transition-transform duration-150 ease-settle ${
+          className={`relative z-10 h-9 sm:h-8 px-2 flex items-center justify-center rounded-md transition-colors duration-150 ${
             theme === mode.id
-              ? "text-marigold"
-              : "text-ink/40 dark:text-mist/40 hover:text-ink/70 dark:hover:text-mist/70"
-          } w-full sm:w-[48px] lg:w-[44px] hover:scale-102`}
+              ? "text-ink dark:text-marigold font-medium"
+              : "text-ink/50 dark:text-mist/50 hover:text-ink dark:hover:text-mist"
+          }`}
         >
           {mode.icon}
           <span className="sr-only">{mode.label}</span>

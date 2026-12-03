@@ -76,7 +76,7 @@ export default function StudentImportPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 py-6 px-4">
+    <div className="max-w-3xl space-y-6">
       <div>
         <h1 className="page-title">Import Students from CSV</h1>
         <p className="text-sm text-ink/50 dark:text-mist/50 mt-1">
@@ -85,7 +85,7 @@ export default function StudentImportPage() {
       </div>
 
       {/* Steps indicator */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {["Upload", "Preview & Fix", "Confirm"].map((label, i) => {
           const idx = i + 1;
           const done = step > idx;
@@ -93,7 +93,7 @@ export default function StudentImportPage() {
           return (
             <div key={label} className="flex items-center gap-2">
               <div
-                className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold ${
+                className={`w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-semibold ${
                   done
                     ? "bg-sage text-white"
                     : active
@@ -104,13 +104,13 @@ export default function StudentImportPage() {
                 {done ? "✓" : idx}
               </div>
               <span
-                className={`text-sm ${
+                className={`text-xs sm:text-sm ${
                   active ? "font-semibold text-ink dark:text-mist" : "text-ink/40 dark:text-mist/40"
                 }`}
               >
                 {label}
               </span>
-              {i < 2 && <div className="w-8 h-px bg-ink/10 dark:bg-mist/10" />}
+              {i < 2 && <div className="hidden sm:block w-8 h-px bg-ink/10 dark:bg-mist/10" />}
             </div>
           );
         })}
@@ -118,8 +118,8 @@ export default function StudentImportPage() {
 
       {/* Step 1: Upload */}
       {step === 1 && (
-        <div className="glass-panel rounded-xl p-8 space-y-6">
-          <div className="flex justify-between items-center">
+        <div className="glass-panel rounded-xl p-5 sm:p-8 space-y-6">
+          <div className="flex flex-wrap justify-between items-center gap-2">
             <p className="font-medium">Upload your CSV file</p>
             <button
               onClick={downloadTemplate}
@@ -134,7 +134,7 @@ export default function StudentImportPage() {
 
           {/* Drop zone */}
           <div
-            className="border-2 border-dashed border-bridgewater/30 rounded-xl p-12 text-center cursor-pointer hover:border-bridgewater/60 hover:bg-bridgewater/5 transition-colors"
+            className="border-2 border-dashed border-bridgewater/30 rounded-xl p-6 sm:p-12 text-center cursor-pointer hover:border-bridgewater/60 hover:bg-bridgewater/5 transition-colors"
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
             onClick={() => fileRef.current?.click()}
@@ -163,7 +163,7 @@ export default function StudentImportPage() {
       {/* Step 2: Preview & Fix */}
       {step === 2 && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-ink/60 dark:text-mist/60">
               {rows.length} rows found · {validRows.length} valid · {rows.length - validRows.length} errors
             </p>
@@ -172,7 +172,7 @@ export default function StudentImportPage() {
             </button>
           </div>
 
-          <div className="glass-panel rounded-xl overflow-hidden">
+          <div className="glass-panel rounded-xl overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="border-b border-ink/10 dark:border-mist/10">
                 <tr>
@@ -202,7 +202,7 @@ export default function StudentImportPage() {
             </table>
           </div>
 
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-wrap justify-end gap-3">
             {hasErrors && (
               <p className="text-xs text-ember self-center">
                 {rows.length - validRows.length} row(s) with errors will be skipped
@@ -221,7 +221,7 @@ export default function StudentImportPage() {
 
       {/* Step 3: Done */}
       {step === 3 && (
-        <div className="glass-panel rounded-xl p-12 text-center space-y-4">
+        <div className="glass-panel rounded-xl p-6 sm:p-12 text-center space-y-4">
           <div className="w-16 h-16 rounded-full bg-sage/15 flex items-center justify-center mx-auto">
             <svg className="w-8 h-8 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -232,7 +232,7 @@ export default function StudentImportPage() {
             {validRows.length} student{validRows.length !== 1 ? "s" : ""} have been added to Kinbridge.
             Login credentials will be emailed to parents.
           </p>
-          <div className="flex justify-center gap-3 pt-2">
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
             <a href="/admin/students" className="px-5 py-2 bg-bridgewater text-white text-sm font-medium rounded-lg hover:bg-bridgewater/90 transition-colors">
               View Students
             </a>

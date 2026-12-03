@@ -7,7 +7,7 @@ import { demoLibraryBooks } from "@/lib/demo-data";
 export default function LibraryPage() {
   const [books, setBooks] = useState(demoLibraryBooks);
   return (
-    <div className="p-6 sm:p-8 max-w-2xl">
+    <div className="max-w-2xl">
       <h1 className="font-display font-semibold text-2xl">Library</h1>
       <p className="text-sm text-ink/60 dark:text-mist/60 mb-6">
         Manage library books

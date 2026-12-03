@@ -32,7 +32,7 @@ export default function HomeworkPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="font-display font-semibold text-2xl">Homework</h1>
         <Button onClick={() => setShowForm((v) => !v)} variant={showForm ? "secondary" : "primary"}>
           {showForm ? "Cancel" : "Assign homework"}
@@ -50,7 +50,7 @@ export default function HomeworkPage() {
             </select>
           </div>
           <input name="title" placeholder="What's the assignment?" className="w-full h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
-          <div className="flex gap-3 items-end">
+          <div className="flex flex-wrap gap-3 items-end">
             <input name="dueDate" type="date" className="h-10 px-3 rounded-md border border-ink/20 dark:border-mist/20 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
             <Button type="submit" size="sm">Post</Button>
           </div>
@@ -61,7 +61,7 @@ export default function HomeworkPage() {
         {items.map((h) => {
           const pct = h.totalCount > 0 ? Math.round((h.submittedCount / h.totalCount) * 100) : null;
           return (
-            <li key={h.id} className="glass-panel p-4 flex items-center justify-between">
+            <li key={h.id} className="glass-panel p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="font-medium text-sm">{h.title}</p>
                 <p className="text-xs text-ink/60 dark:text-mist/60">

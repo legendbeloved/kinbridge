@@ -41,10 +41,10 @@ export function FacultyCard({ member }: { member: FacultyMember }) {
           {member.subject} · {member.years} years experience
         </p>
 
-        <div className="flex items-center justify-center gap-2 mt-2 w-full">
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-2 w-full">
           <Link
             href={`mailto:${member.email}`}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-marigold text-ink text-xs font-medium hover:bg-marigold/90 transition-colors"
+            className="flex items-center justify-center gap-1 px-3 py-2 rounded-md bg-marigold text-ink text-xs font-medium hover:bg-marigold/90 transition-colors"
           >
             <svg
               className="w-3 h-3"
@@ -64,7 +64,7 @@ export function FacultyCard({ member }: { member: FacultyMember }) {
 
           <Link
             href={`tel:${member.phone.replace(/\D/g, "")}`}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-md border border-bridgewater/40 dark:border-bridgewareDark/40 text-bridgewater dark:text-bridgewareDark text-xs font-medium hover:bg-bridgewater/5 dark:hover:bg-mist/8 transition-colors"
+            className="flex items-center justify-center gap-1 px-3 py-2 rounded-md border border-bridgewater/40 dark:border-bridgewaterDark/40 text-bridgewater dark:text-bridgewaterDark text-xs font-medium hover:bg-bridgewater/5 dark:hover:bg-mist/10 transition-colors"
           >
             <svg
               className="w-3 h-3"

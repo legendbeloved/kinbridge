@@ -31,7 +31,7 @@ export default function GetStartedPage() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-lg px-6 py-24 text-center">
+      <div className="mx-auto max-w-lg px-4 sm:px-6 py-16 sm:py-24 text-center">
         <div className="flex justify-center mb-6">
           <GlassSeal size={88} label="Request received" />
         </div>
@@ -45,7 +45,7 @@ export default function GetStartedPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg px-6 py-16">
+    <div className="mx-auto max-w-lg px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-3xl mb-2">Bring Kinbridge to your school</h1>
       <p className="text-ink/70 dark:text-mist/70 mb-10">
         Tell us a bit about your school. Our team reviews every request before your school goes

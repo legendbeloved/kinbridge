@@ -24,9 +24,9 @@ export function AnnouncementBanner() {
       {visible.map((ann) => (
         <div
           key={ann.id}
-          className={`flex items-center justify-between gap-4 px-4 py-2.5 text-sm ${LEVEL_STYLES[ann.level]}`}
+          className={`flex items-start sm:items-center justify-between gap-3 px-4 py-2.5 text-xs sm:text-sm ${LEVEL_STYLES[ann.level]}`}
         >
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
             {ann.level === "urgent" && (
               <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path
@@ -36,11 +36,11 @@ export function AnnouncementBanner() {
                 />
               </svg>
             )}
-            <span className="truncate font-medium">{ann.message}</span>
+            <span className="font-medium break-words">{ann.message}</span>
             {ann.link && (
               <a
                 href={ann.link}
-                className="shrink-0 underline underline-offset-2 opacity-80 hover:opacity-100 transition-opacity text-xs"
+                className="shrink-0 underline underline-offset-2 opacity-85 hover:opacity-100 transition-opacity text-xs"
               >
                 {ann.linkLabel ?? "Learn more"}
               </a>
@@ -48,7 +48,7 @@ export function AnnouncementBanner() {
           </div>
           <button
             onClick={() => dismiss(ann.id)}
-            className="shrink-0 opacity-70 hover:opacity-100 transition-opacity"
+            className="shrink-0 min-h-8 min-w-8 inline-flex items-center justify-center rounded opacity-75 hover:opacity-100 transition-opacity"
             aria-label="Dismiss"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

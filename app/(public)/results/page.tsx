@@ -47,7 +47,7 @@ export default function ResultsPage() {
   const totalMax = result?.subjects.reduce((sum, s) => sum + s.max, 0) ?? 0;
 
   return (
-    <div className="mx-auto max-w-lg px-6 py-16">
+    <div className="mx-auto max-w-lg px-4 sm:px-6 py-10 sm:py-16">
       <h1 className="font-display font-semibold text-3xl mb-2">Check a result</h1>
       <p className="text-ink/70 dark:text-mist/70 mb-8">
         Enter your child&apos;s admission number and date of birth to see the latest published

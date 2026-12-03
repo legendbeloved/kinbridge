@@ -137,7 +137,7 @@ export function BulkOperations({
               {selectedCountDisplay} selected
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {actions.map((action, index) => (
               <button
                 key={index}

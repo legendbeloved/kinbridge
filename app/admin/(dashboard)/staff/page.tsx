@@ -13,7 +13,7 @@ export default function StaffPage() {
   );
 
   return (
-    <div className="p-6 sm:p-8 max-w-2xl">
+    <div className="max-w-2xl">
       <h1 className="font-display font-semibold text-2xl">Staff</h1>
 
       <div className="glass-panel rounded-lg p-4 mb-6 divide-y divide-ink/10 dark:divide-mist/10">

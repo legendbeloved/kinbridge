@@ -96,22 +96,22 @@ const faculty: FacultyMember[] = [
 
 export default function FacultyPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16">
-      {/* Header section — inspired by Image 2 "LET'S TALK RESULTS" */}
-      <section className="mb-16">
-        <div className="bg-bridgewater/90 dark:bg-bridgewareDark/90 backdrop-blur-glass rounded-2xl p-8 md:p-12 border border-bridgewater/20 dark:border-mist/10 shadow-glass">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-16">
+      {/* Header section */}
+      <section className="mb-12 sm:mb-16">
+        <div className="bg-bridgewater/90 dark:bg-bridgewaterDark/90 backdrop-blur-glass rounded-2xl p-6 sm:p-8 md:p-12 border border-bridgewater/20 dark:border-mist/10 shadow-glass">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
             <div>
-              <h1 className="font-display font-semibold text-4xl md:text-5xl text-mist mb-2 tracking-tight">
+              <h1 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl text-mist mb-2 tracking-tight">
                 Meet Our Faculty
               </h1>
-              <p className="text-bridgewater/20 dark:text-bridgewareDark/20 text-lg">
+              <p className="text-mist/85 text-base sm:text-lg">
                 Every section has one class teacher as a consistent point of contact,
                 backed by subject specialists from Grade 6 onward.
               </p>
             </div>
           </div>
-          <div className="md:grid md:grid-cols-4 gap-4 pt-4 border-t border-bridgewater/30 dark:border-mist/20">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-mist/20">
             <div className="text-center">
               <span className="block text-2xl font-display font-bold text-marigold">{faculty.length}</span>
               <span className="block text-xs text-mist/80 uppercase tracking-wider">Faculty Members</span>

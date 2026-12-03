@@ -36,7 +36,7 @@ export default function TeacherOnlineClassesPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="font-display font-semibold text-2xl">Online classes</h1>
         <Button onClick={() => setShowForm((v) => !v)} variant={showForm ? "secondary" : "primary"}>
           {showForm ? "Cancel" : "Schedule a class"}
@@ -59,12 +59,12 @@ export default function TeacherOnlineClassesPage() {
 
       <ul className="space-y-3">
         {classes.map((c) => (
-          <li key={c.id} className="glass-panel p-4 flex items-center justify-between">
-            <div>
+          <li key={c.id} className="glass-panel p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
               <p className="font-medium text-sm">{c.title}</p>
               <p className="text-xs text-ink/60 dark:text-mist/60">{c.className} · {c.scheduledAt}</p>
             </div>
-            <a href={c.meetingUrl} className="text-xs px-3 py-1.5 rounded-full bg-marigold/20 text-marigold hover:bg-marigold/30">
+            <a href={c.meetingUrl} className="shrink-0 text-xs px-3 py-1.5 rounded-full bg-marigold/20 text-marigold hover:bg-marigold/30">
               Start
             </a>
           </li>

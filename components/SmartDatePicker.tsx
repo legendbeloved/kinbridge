@@ -48,7 +48,7 @@ export function SmartDatePicker({ value, onChange, disabled }: SmartDatePickerPr
 
   return (
     <div className="fixed inset-0 z-50 bg-bridgewater/20 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="max-w-sm w-full bg-mist dark:bg-ink rounded-xl p-6 shadow-glass border border-bridgewater/20">
+      <div className="max-w-sm w-full max-h-[90vh] overflow-y-auto bg-mist dark:bg-ink rounded-xl p-4 sm:p-6 shadow-glass border border-bridgewater/20">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-display font-medium text-bridgewater">Select Date</h3>
           <button
@@ -61,7 +61,7 @@ export function SmartDatePicker({ value, onChange, disabled }: SmartDatePickerPr
         </div>
 
         {/* Month grid */}
-        <div className="grid grid-cols-2 gap-2 mb-4">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-4">
           {months.map((month, mIndex) => (
             <div
               key={month}

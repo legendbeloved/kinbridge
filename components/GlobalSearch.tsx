@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -355,14 +355,14 @@ export function GlobalSearch() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="h-11 px-3 rounded-md glass-panel flex items-center gap-2 text-sm text-ink/60 dark:text-mist/60 hover:text-ink dark:hover:text-mist transition-colors"
+        className="h-10 lg:h-11 px-2.5 sm:px-3 lg:w-full rounded-md glass-panel flex items-center gap-2 text-sm text-ink/60 dark:text-mist/60 hover:text-ink dark:hover:text-mist transition-colors"
         title="Search and actions (Cmd+K)"
       >
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden sm:inline-flex ml-auto text-xs bg-ink/10 dark:bg-mist/10 px-1.5 py-0.5 rounded">
+        <kbd className="hidden lg:inline-flex ml-auto text-xs bg-ink/10 dark:bg-mist/10 px-1.5 py-0.5 rounded">
           Ctrl+K
         </kbd>
       </button>
@@ -428,7 +428,7 @@ export function GlobalSearch() {
           </button>
         </div>
 
-        <div className="max-h-96 overflow-y-auto">
+        <div className="max-h-[60vh] sm:max-h-96 overflow-y-auto">
           {!query ? (
             <div className="py-2">
               {recent.length > 0 && (
@@ -528,13 +528,13 @@ export function GlobalSearch() {
             </div>
           )}
         </div>
-        <div className="px-4 py-2 border-t border-ink/10 dark:border-mist/10 flex items-center gap-4 text-xs text-ink/50 dark:text-mist/50">
+        <div className="px-4 py-2 border-t border-ink/10 dark:border-mist/10 hidden sm:flex items-center gap-4 text-xs text-ink/50 dark:text-mist/50">
           <span className="flex items-center gap-1">
-            <kbd className="bg-ink/10 dark:bg-mist/10 px-1">â†‘â†“</kbd>
+            <kbd className="bg-ink/10 dark:bg-mist/10 px-1 rounded">↑↓</kbd>
             Navigate
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="bg-ink/10 dark:bg-mist/10 px-1 rounded">â†µ</kbd>
+            <kbd className="bg-ink/10 dark:bg-mist/10 px-1 rounded">↵</kbd>
             Select
           </span>
           <span className="flex items-center gap-1">

@@ -16,7 +16,7 @@ export default function PayrollPage() {
   );
 
   return (
-    <div className="p-6 sm:p-8 max-w-2xl">
+    <div className="max-w-2xl">
       <h1 className="font-display font-semibold text-2xl mb-1">Payroll</h1>
       <p className="text-ink/60 dark:text-mist/60 mb-6">
         {totalPending > 0 ? `${totalPending.toLocaleString("en-IN")} pending.` : "Everyone paid."}
